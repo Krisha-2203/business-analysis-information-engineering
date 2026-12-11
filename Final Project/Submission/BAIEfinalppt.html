@@ -1,0 +1,983 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Morning at the Counter · Farmers Horse Coffee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+html, body { margin: 0; height: 100%; background: #16100C; overflow: hidden; }
+*, *::before, *::after { box-sizing: border-box; }
+#viewport { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+#stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; box-shadow: 0 20px 80px rgba(0,0,0,.45); }
+#stage section { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; margin: 0; }
+#stage section aside { display: none; }
+#stage p, #stage h1, #stage h2, #stage h3, #stage ul, #stage ol { margin: 0; }
+#stage a { color: inherit; }
+.ic { display: block; flex: none; }
+.chip .ic { width: 38px; height: 38px; }
+.leaving { z-index: 2; pointer-events: none; animation: leave .45s ease both; }
+@keyframes leave { to { opacity: 0; } }
+
+/* deck styles */
+:root {
+  --espresso: #241A14;
+  --paper: #F5EEE3;
+  --card: #FFFAF2;
+  --crema: #E9D3B0;
+  --rust: #B23F17;
+  --rust-light: #E2683D;
+  --green: #3D6B4F;
+  --green-light: #8FBF9F;
+  --gold: #D9982E;
+  --bean: #5A3A24;
+  --mute: #6B5A4C;
+  --sand: #B9A48C;
+  --line: #E4D5C0;
+}
+
+body { font-family: 'Hanken Grotesk', Arial, sans-serif; font-size: 30px; line-height: 1.38; color: #241A14; }
+
+section { counter-increment: page; background: #F5EEE3; padding: 128px; box-sizing: border-box; display: flex; flex-direction: column; }
+section.foot { padding: 128px 128px 160px; }
+section.dark { background: #241A14; color: #F5EEE3; }
+section.change { background: #EEF0E6; }
+section.refreeze { background: #EFE3D3; }
+
+/* ---------- the morning clock (top band on every slide) ---------- */
+.stamp { position: absolute; left: 128px; top: 50px; width: 1000px; font-family: 'IBM Plex Mono', 'Courier New', monospace; font-size: 24px; line-height: 1.2; letter-spacing: 2px; text-transform: uppercase; color: #6B5A4C; }
+section.dark .stamp { color: #B9A48C; }
+.stamp b { color: #B23F17; font-weight: 600; }
+section.dark .stamp b { color: #E2683D; }
+.rail { position: absolute; left: 1192px; top: 62px; width: 600px; height: 10px; display: flex; gap: 8px; }
+.seg { flex: 1; border-radius: 5px; background: #E4D5C0; }
+.seg.u { background: #B23F17; }
+.seg.c { background: #3D6B4F; }
+.seg.r { background: #5A3A24; }
+.seg.dim { opacity: .28; }
+section.dark .seg { background: #4A3A30; }
+section.dark .seg.u { background: #E2683D; }
+section.dark .seg.c { background: #8FBF9F; }
+section.dark .seg.r { background: #E9D3B0; }
+section.dark .seg.dim { opacity: .3; }
+.mk { position: absolute; top: 49px; width: 36px; height: 36px; border-radius: 50%; background: #FFFAF2; border: 5px solid #241A14; box-sizing: border-box; }
+section.dark .mk { background: #241A14; border-color: #E9D3B0; }
+
+/* ---------- type ---------- */
+h1 { font-family: 'Gloock', Georgia, serif; font-weight: 400; font-size: 132px; line-height: 1.0; letter-spacing: -2px; }
+h2 { font-family: 'Gloock', Georgia, serif; font-weight: 400; font-size: 72px; line-height: 1.05; letter-spacing: -1px; color: #241A14; }
+section.dark h2 { color: #F5EEE3; }
+h3 { font-size: 34px; font-weight: 800; line-height: 1.15; color: #241A14; }
+section.dark h3 { color: #F5EEE3; }
+.lede { font-size: 34px; line-height: 1.35; color: #6B5A4C; margin-top: 20px; }
+section.dark .lede { color: #E9D3B0; }
+.txt { font-size: 28px; line-height: 1.38; color: #6B5A4C; }
+section.dark .txt { color: #E9D3B0; }
+.small { font-size: 24px; line-height: 1.35; color: #6B5A4C; }
+section.dark .small { color: #B9A48C; }
+.mono { font-family: 'IBM Plex Mono', 'Courier New', monospace; font-size: 24px; letter-spacing: 2px; text-transform: uppercase; line-height: 1.25; }
+.big { font-family: 'Gloock', Georgia, serif; font-weight: 400; line-height: 1; letter-spacing: -1px; }
+.source { position: absolute; left: 128px; bottom: 64px; width: 1664px; font-size: 24px; line-height: 1.2; color: #6B5A4C; }
+section.dark .source { color: #B9A48C; }
+
+/* ---------- honesty labels ---------- */
+.lbl { font-family: 'IBM Plex Mono', 'Courier New', monospace; font-size: 24px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; line-height: 1.2; padding: 6px 16px; border-radius: 8px; border: 2px solid #241A14; color: #241A14; background: #FFFAF2; align-self: flex-start; }
+.lbl.ev { border-color: #3D6B4F; color: #3D6B4F; }
+.lbl.as { border-color: #B23F17; color: #B23F17; }
+.lbl.an { border-color: #5A3A24; color: #FFFAF2; background: #5A3A24; }
+.lbl.il { border-color: #241A14; color: #241A14; background: #E9D3B0; }
+section.dark .lbl { background: #241A14; color: #E9D3B0; border-color: #E9D3B0; }
+
+/* ---------- building blocks ---------- */
+.body { flex: 1; display: flex; flex-direction: column; justify-content: center; margin-top: 36px; }
+.row { display: flex; gap: 32px; }
+.col { display: flex; flex-direction: column; }
+.card { background: #FFFAF2; border: 2px solid #E4D5C0; border-radius: 22px; padding: 36px; display: flex; flex-direction: column; }
+.card.ink { background: #241A14; border-color: #241A14; }
+.card.ink h3 { color: #F5EEE3; }
+.card.ink .txt { color: #E9D3B0; }
+.card.crema { background: #E9D3B0; border-color: #E9D3B0; }
+.card.mint { background: #E2EADF; border-color: #C9D8C6; }
+.ticket { background: #FFFAF2; border: 2px solid #E4D5C0; border-bottom: 4px dashed #E4D5C0; border-radius: 18px 18px 6px 6px; padding: 32px 34px; display: flex; flex-direction: column; }
+.chip { width: 68px; height: 68px; border-radius: 50%; background: #E9D3B0; display: flex; align-items: center; justify-content: center; flex: none; }
+.chip .ic { width: 38px; height: 38px; color: #241A14; }
+.chip.g { background: #3D6B4F; }
+.chip.g .ic { color: #FFFAF2; }
+.chip.r { background: #B23F17; }
+.chip.r .ic { color: #FFFAF2; }
+.chip.d { background: #241A14; }
+.chip.d .ic { color: #E9D3B0; }
+.key { width: 60px; height: 60px; border-radius: 50%; background: #241A14; color: #F5EEE3; font-family: 'IBM Plex Mono', 'Courier New', monospace; font-size: 28px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex: none; }
+.praise { border-left: 8px solid #3D6B4F; }
+.worry { border-left: 8px solid #B23F17; }
+.callout { display: flex; align-items: center; gap: 28px; padding: 26px 34px; border-radius: 20px; background: #241A14; margin-top: 36px; }
+.callout .tk { font-size: 30px; line-height: 1.35; color: #F5EEE3; flex: 1; }
+.callout .chip { background: #D9982E; }
+.callout .chip .ic { color: #241A14; }
+section.dark .callout { background: #3A2B22; }
+
+/* ---------- motion ---------- */
+@keyframes rise { from { opacity: 0; transform: translateY(36px); } }
+@keyframes fadein { from { opacity: 0; } }
+@keyframes pop { from { opacity: 0; transform: scale(.84); } }
+@keyframes fromleft { from { opacity: 0; transform: translateX(-64px); } }
+@keyframes fromright { from { opacity: 0; transform: translateX(64px); } }
+@keyframes drop { from { opacity: 0; transform: translateY(-48px); } }
+@keyframes settle { from { opacity: 1; filter: grayscale(0); } }
+@keyframes printout { from { opacity: 0; transform: translateY(-28px); } }
+
+.a { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 90ms + 100ms); }
+.a.f { animation-name: fadein; }
+.a.p { animation-name: pop; }
+.a.l { animation-name: fromleft; }
+.a.r { animation-name: fromright; }
+.a.d { animation-name: drop; }
+.a.slow { animation-duration: 1.1s; }
+
+/* a card that is "cut" after it arrives: its plain look is the cut look */
+.cut { opacity: .42; filter: grayscale(.85); animation: settle 1s ease-in-out both; animation-delay: var(--cut, 2s); }
+
+/* click reveals */
+.fragment { opacity: 0; transform: translateY(26px); transition: opacity .55s ease-out, transform .55s ease-out; }
+.fragment.visible { opacity: 1; transform: translateY(0); }
+.fragment.current-fragment { opacity: 1; }
+
+/* numbers that count up when the slide arrives */
+@property --n { syntax: '<integer>'; inherits: false; initial-value: 0 }
+@keyframes count { from { --n: 0 } }
+.n { animation: count 1.6s ease-out both; animation-delay: .4s; }
+
+/* platform tokens dropping through the gates (slide: gates) */
+@keyframes tok0 { from { transform: translateY(0); } }
+@keyframes tok1 { from { transform: translateY(0); } }
+@keyframes tok2 { from { transform: translateY(0); } }
+@keyframes tok3 { from { transform: translateY(0); } }
+
+
+/* presenter chrome (outside the slide) */
+#hud { position: fixed; right: 18px; bottom: 14px; font: 600 13px/1 'IBM Plex Mono', monospace; letter-spacing: 1px; color: #B9A48C; background: rgba(22,16,12,.7); padding: 8px 12px; border-radius: 8px; opacity: 0; transition: opacity .4s; pointer-events: none; z-index: 10; }
+#hud.on { opacity: 1; }
+#hint { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); font: 500 14px/1.4 'Hanken Grotesk', Arial, sans-serif; color: #E9D3B0; background: rgba(22,16,12,.85); padding: 10px 18px; border-radius: 10px; z-index: 10; transition: opacity .6s; pointer-events: none; }
+#notes { position: fixed; left: 0; right: 0; bottom: 0; max-height: 42vh; overflow: auto; background: rgba(22,16,12,.96); color: #F5EEE3; font: 400 17px/1.5 'Hanken Grotesk', Arial, sans-serif; padding: 18px 28px 22px; white-space: pre-wrap; z-index: 11; border-top: 3px solid #D9982E; display: none; }
+#notes.on { display: block; }
+#nav { position: fixed; top: 14px; right: 14px; display: flex; gap: 8px; z-index: 12; opacity: 0; transition: opacity .3s; }
+body:hover #nav { opacity: 1; }
+#nav button { font: 600 13px/1 'IBM Plex Mono', monospace; color: #E9D3B0; background: rgba(22,16,12,.8); border: 1px solid #5A3A24; border-radius: 8px; padding: 8px 12px; cursor: pointer; }
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage" aria-live="polite"></div></div>
+<div id="nav"><button id="bNotes" type="button">Notes (N)</button><button id="bFull" type="button">Full screen (F)</button></div>
+<div id="hud"></div>
+<div id="hint">Arrow keys, space or click to move · F full screen · N speaker notes</div>
+<div id="notes"></div>
+<div id="slides" hidden>
+<template data-id="cover"><section id="cover" class="dark" data-transition="magic">
+<p class="stamp">06:45 AM · <b>BEFORE OPENING</b></p>
+<div class="rail"><div class="seg u"></div><div class="seg c dim"></div><div class="seg r dim"></div></div>
+<div class="mk" style="left:1192px"></div>
+<div class="a f slow" style="--i:1;position:absolute;left:1000px;top:170px;width:820px;height:760px"><svg aria-label="Dawn at the café counter: the sun rises behind the window while a cup steams on the counter" viewBox="0 0 820 760" width="820" height="760" xmlns="http://www.w3.org/2000/svg"><rect x="40" y="20" width="740" height="520" rx="30" fill="#2F241D"/><g><circle cx="410" cy="330" r="150" fill="#D9982E"><animateTransform attributeName="transform" type="translate" values="0 170;0 0" dur="3s" begin="0s"/></circle></g><rect x="40" y="380" width="740" height="160" fill="#2F241D"/><rect x="40" y="20" width="740" height="520" rx="30" fill="none" stroke="#5A3A24" stroke-width="10"/><rect x="404" y="20" width="12" height="520" fill="#5A3A24"/><rect x="40" y="270" width="740" height="12" fill="#5A3A24"/><rect x="0" y="540" width="820" height="40" rx="8" fill="#5A3A24"/><rect x="20" y="580" width="780" height="180" fill="#3A2B22"/><rect x="120" y="400" width="190" height="140" rx="16" fill="#4A3A30"/><rect x="150" y="430" width="130" height="34" rx="8" fill="#241A14"/><circle cx="215" cy="500" r="16" fill="#D9982E"/><ellipse cx="560" cy="532" rx="96" ry="14" fill="#E9D3B0" opacity=".5"/><path d="M526 420 C 512 398, 540 384, 526 362 C 512 340, 540 326, 526 304" fill="none" stroke="#E9D3B0" stroke-width="9" stroke-linecap="round" opacity=".7"><animate attributeName="opacity" values=".1;.8;.1" dur="3.4s" begin="0s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="0 12;0 -14" dur="3.4s" begin="0s" repeatCount="indefinite"/></path><path d="M560 420 C 546 398, 574 384, 560 362 C 546 340, 574 326, 560 304" fill="none" stroke="#E9D3B0" stroke-width="9" stroke-linecap="round" opacity=".7"><animate attributeName="opacity" values=".8;.1;.8" dur="3.9s" begin="0s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="0 12;0 -14" dur="3.9s" begin="0s" repeatCount="indefinite"/></path><path d="M594 420 C 580 398, 608 384, 594 362 C 580 340, 608 326, 594 304" fill="none" stroke="#E9D3B0" stroke-width="9" stroke-linecap="round" opacity=".7"><animate attributeName="opacity" values=".4;.8;.1;.4" dur="3.1s" begin="0s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="0 12;0 -14" dur="3.1s" begin="0s" repeatCount="indefinite"/></path><path d="M490 430 L630 430 L618 512 Q614 530 596 530 L524 530 Q506 530 502 512 Z" fill="#F5EEE3"/><path d="M624 448 Q666 448 664 480 Q662 512 618 512" fill="none" stroke="#F5EEE3" stroke-width="14" stroke-linecap="round"/><ellipse cx="560" cy="432" rx="70" ry="10" fill="#5A3A24"/></svg></div>
+<div class="col" style="flex:1;justify-content:center;width:900px">
+<p class="mono a" style="--i:0;color:#E2683D">Farmers Horse Coffee · INFO 6215 · Group 6</p>
+<h1 class="a" style="--i:1;margin-top:28px;color:#F5EEE3">One morning<br>at the counter</h1>
+<p class="lede a" style="--i:2;width:820px">Can a one-room café adopt mobile ordering without losing the reason people stand in line?</p>
+<div class="a" style="--i:4;margin-top:56px;border-top:3px dashed #5A3A24;padding-top:28px;width:820px"><p class="small" style="color:#E9D3B0">Krupali Tejani · Krisha Lakhani · Kanika Rawat · Siddi Kommuri</p><p class="small" style="margin-top:6px">December 2026</p></div>
+</div>
+<aside>SPEAKER: Kanika
+TIMING: 0:00 to 0:40 (40 seconds)
+CLICKS: None. The sun and steam play on their own. Click once to move on.
+SAY: Good morning, everyone. We’re Group 6, and for the next half hour we’re going to spend one morning at a real café on Massachusetts Avenue called Farmers Horse Coffee. Our question is simple: can a small business adopt new technology, here mobile ordering, without losing the thing that makes people want to stand in its line? Watch the clock at the top of each slide. It moves through the morning, and that structure is the change model we used.</aside>
+</section></template>
+<template data-id="howto"><section id="howto" class="foot" data-transition="magic">
+<p class="stamp">06:50 AM · <b>UNFREEZE</b> · HOW THIS MORNING WORKS</p>
+<div class="rail"><div class="seg u"></div><div class="seg c dim"></div><div class="seg r dim"></div></div>
+<div class="mk" style="left:1209px"></div>
+<h2 class="a" style="--i:0">This morning follows a change model</h2>
+<p class="lede a" style="--i:1">Kurt Lewin’s three steps, in plain words. The clock at the top shows where we are.</p>
+<div class="body" style="gap:40px">
+<div class="a f" style="--i:2"><svg aria-label="A cup marker walks the whole morning from unfreeze to refreeze" viewBox="0 0 1664 40" width="1664" height="40" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="16" width="1664" height="8" rx="4" fill="#E4D5C0"/><circle cx="18" cy="20" r="16" fill="#FFFAF2" stroke="#241A14" stroke-width="5"><animateMotion path="M0 0 L1628 0" dur="4.5s" begin="0s"/></circle></svg></div>
+<div class="row" style="gap:56px"><div class="col a" style="--i:2;flex:1;gap:18px"><div style="height:14px;border-radius:7px;background:#B23F17"></div><p class="mono" style="color:#B23F17">06:45 to 09:00</p><h3 style="font-family:'Gloock',Georgia,serif;font-weight:400;font-size:64px">Unfreeze</h3><p class="txt" style="color:#241A14">Make the need for change visible and shared, so it stops being one person’s hunch.</p><p class="small" style="border-top:2px dashed #E4D5C0;padding-top:16px">The problem, the evidence, and five people at the counter</p></div><div class="col a" style="--i:5;flex:1;gap:18px"><div style="height:14px;border-radius:7px;background:#3D6B4F"></div><p class="mono" style="color:#3D6B4F">09:00 to 12:00</p><h3 style="font-family:'Gloock',Georgia,serif;font-weight:400;font-size:64px">Change</h3><p class="txt" style="color:#241A14">Try the new way while it is small, safe and easy to undo.</p><p class="small" style="border-top:2px dashed #E4D5C0;padding-top:16px">Choosing a tool, then a twelve-week pilot with guardrails</p></div><div class="col a" style="--i:8;flex:1;gap:18px"><div style="height:14px;border-radius:7px;background:#5A3A24"></div><p class="mono" style="color:#5A3A24">12:00 to 14:15</p><h3 style="font-family:'Gloock',Georgia,serif;font-weight:400;font-size:64px">Refreeze</h3><p class="txt" style="color:#241A14">Make what worked the normal routine, so it does not slide back.</p><p class="small" style="border-top:2px dashed #E4D5C0;padding-top:16px">What becomes standard, a vote, and our answer</p></div></div>
+</div>
+<p class="source">Lewin, K. (1947), Frontiers in group dynamics. Timings are for our 30-minute talk.</p>
+<aside>SPEAKER: Kanika
+TIMING: 0:40 to 1:40 (60 seconds)
+CLICKS: None. The cup marker walks across on its own.
+SAY: Here’s how to read the deck. We organised it around Kurt Lewin’s model of change, which has three steps. Unfreeze means making the need for change visible and shared, so it’s not just one person’s hunch. Change means trying the new way while it’s small and easy to undo. Refreeze means making what worked the new normal so it doesn’t slide back. Our morning runs in that order. That little cup at the top right is our clock.</aside>
+</section></template>
+<template data-id="words"><section id="words" data-transition="magic">
+<p class="stamp">06:55 AM · <b>UNFREEZE</b> · WORDS YOU WILL HEAR</p>
+<div class="rail"><div class="seg u"></div><div class="seg c dim"></div><div class="seg r dim"></div></div>
+<div class="mk" style="left:1226px"></div>
+<h2 class="a" style="--i:0">Eight words, so nobody gets lost</h2>
+<div class="body"><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px"><div class="ticket a p" style="--i:2;gap:14px;padding:28px 28px"><div style="display:flex;align-items:center;gap:16px"><div class="chip d"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg></div><h3 style="font-size:30px">Mobile order ahead</h3></div><p class="small" style="color:#241A14">Ordering and paying on your phone before you arrive, then picking up.</p></div><div class="ticket a p" style="--i:3;gap:14px;padding:28px 28px"><div style="display:flex;align-items:center;gap:16px"><div class="chip d"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></div><h3 style="font-size:30px">POS (point of sale)</h3></div><p class="small" style="color:#241A14">The café’s register system: the screen and card reader at the counter.</p></div><div class="ticket a p" style="--i:4;gap:14px;padding:28px 28px"><div style="display:flex;align-items:center;gap:16px"><div class="chip d"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3L20 3"/><path d="M16 7l3 3"/><path d="M14 9l2 2"/></svg></div><h3 style="font-size:30px">Processing fee</h3></div><p class="small" style="color:#241A14">What the payment company keeps from each card payment, like 2.6% + 30¢.</p></div><div class="ticket a p" style="--i:5;gap:14px;padding:28px 28px"><div style="display:flex;align-items:center;gap:16px"><div class="chip d"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="11" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></div><h3 style="font-size:30px">Onboarding fee</h3></div><p class="small" style="color:#241A14">A one-time charge to get set up on a platform.</p></div><div class="ticket a p" style="--i:6;gap:14px;padding:28px 28px"><div style="display:flex;align-items:center;gap:16px"><div class="chip d"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><h3 style="font-size:30px">Throughput</h3></div><p class="small" style="color:#241A14">How many customers the counter can serve in an hour.</p></div><div class="ticket a p" style="--i:7;gap:14px;padding:28px 28px"><div style="display:flex;align-items:center;gap:16px"><div class="chip d"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></div><h3 style="font-size:30px">Pilot</h3></div><p class="small" style="color:#241A14">A small, time-boxed trial before anyone commits.</p></div><div class="ticket a p" style="--i:8;gap:14px;padding:28px 28px"><div style="display:flex;align-items:center;gap:16px"><div class="chip d"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg></div><h3 style="font-size:30px">Decision gate</h3></div><p class="small" style="color:#241A14">A planned checkpoint to choose go, adjust or stop, by rules set in advance.</p></div><div class="ticket a p" style="--i:9;gap:14px;padding:28px 28px"><div style="display:flex;align-items:center;gap:16px"><div class="chip d"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.8"/><path d="M2.5 20.5a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.8 3.8 0 0 1 0 7.2"/><path d="M18 14.6a6.5 6.5 0 0 1 3.5 5.9"/></svg></div><h3 style="font-size:30px">RACI</h3></div><p class="small" style="color:#241A14">A chart of who is Responsible, Accountable, Consulted and Informed.</p></div></div></div>
+<aside>SPEAKER: Kanika
+TIMING: 1:40 to 2:40 (60 seconds)
+CLICKS: None. Cards pop in on their own.
+SAY: Before we open, eight words you’ll hear. Mobile order ahead is ordering and paying on your phone, then picking up. POS, point of sale, is just the register. A processing fee is what the card company keeps from each payment. An onboarding fee is a one-time setup charge. Throughput is how many people the counter can serve in an hour. A pilot is a small trial. A decision gate is a checkpoint where we decide go, adjust or stop using rules we wrote in advance. And RACI is a chart of who does what. That’s all the jargon, promise.</aside>
+</section></template>
+<template data-id="cafe"><section id="cafe" class="foot" data-transition="magic">
+<p class="stamp">07:00 AM · <b>UNFREEZE</b> · DOORS OPEN</p>
+<div class="rail"><div class="seg u"></div><div class="seg c dim"></div><div class="seg r dim"></div></div>
+<div class="mk" style="left:1243px"></div>
+<h2 class="a" style="--i:0">374 Massachusetts Avenue</h2>
+<div class="body"><div class="row" style="gap:80px;align-items:center">
+<div class="col" style="width:880px"><p class="lbl ev a f" style="--i:1;margin-bottom:12px">Public evidence</p><div class="a d" style="--i:3;display:flex;gap:20px;align-items:baseline;border-bottom:2px dotted #E4D5C0;padding:12px 0"><p class="mono" style="width:220px;flex:none;color:#6B5A4C">OPENED</p><p style="font-size:28px;font-weight:600">2014</p></div><div class="a d" style="--i:4;display:flex;gap:20px;align-items:baseline;border-bottom:2px dotted #E4D5C0;padding:12px 0"><p class="mono" style="width:220px;flex:none;color:#6B5A4C">COFFEE</p><p style="font-size:28px;font-weight:600">Ethiopian only, from the owner’s home country</p></div><div class="a d" style="--i:5;display:flex;gap:20px;align-items:baseline;border-bottom:2px dotted #E4D5C0;padding:12px 0"><p class="mono" style="width:220px;flex:none;color:#6B5A4C">ROASTED</p><p style="font-size:28px;font-weight:600">Fresh each morning, at a local roaster</p></div><div class="a d" style="--i:6;display:flex;gap:20px;align-items:baseline;border-bottom:2px dotted #E4D5C0;padding:12px 0"><p class="mono" style="width:220px;flex:none;color:#6B5A4C">TO FARMERS</p><p style="font-size:28px;font-weight:600">10¢ from every cup</p></div><div class="a d" style="--i:7;display:flex;gap:20px;align-items:baseline;border-bottom:2px dotted #E4D5C0;padding:12px 0"><p class="mono" style="width:220px;flex:none;color:#6B5A4C">LOCATIONS</p><p style="font-size:28px;font-weight:600">One storefront, a handful of staff</p></div><div class="a d" style="--i:8;display:flex;gap:20px;align-items:baseline;border-bottom:2px dotted #E4D5C0;padding:12px 0"><p class="mono" style="width:220px;flex:none;color:#6B5A4C">REGULARS</p><p style="font-size:28px;font-weight:600">Students and Mass Ave commuters</p></div></div>
+<div class="col" style="flex:1;gap:36px;align-items:flex-start">
+<div class="a p" style="--i:2"><svg aria-label="The café storefront with a striped awning" viewBox="0 0 520 360" width="520" height="360" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="60" width="500" height="290" rx="18" fill="#FFFAF2" stroke="#E4D5C0" stroke-width="4"/><path d="M20 50 L80 50 L66 120 L6 120 Z" fill="#B23F17"><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.10;1" dur="1.4s" begin="0s"/></path><path d="M80 50 L140 50 L126 120 L66 120 Z" fill="#E9D3B0"><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.18;1" dur="1.4s" begin="0s"/></path><path d="M140 50 L200 50 L186 120 L126 120 Z" fill="#B23F17"><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.26;1" dur="1.4s" begin="0s"/></path><path d="M200 50 L260 50 L246 120 L186 120 Z" fill="#E9D3B0"><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.34;1" dur="1.4s" begin="0s"/></path><path d="M260 50 L320 50 L306 120 L246 120 Z" fill="#B23F17"><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.42;1" dur="1.4s" begin="0s"/></path><path d="M320 50 L380 50 L366 120 L306 120 Z" fill="#E9D3B0"><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.50;1" dur="1.4s" begin="0s"/></path><path d="M380 50 L440 50 L426 120 L366 120 Z" fill="#B23F17"><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.58;1" dur="1.4s" begin="0s"/></path><path d="M440 50 L500 50 L486 120 L426 120 Z" fill="#E9D3B0"><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.66;1" dur="1.4s" begin="0s"/></path><path d="M500 50 L560 50 L546 120 L486 120 Z" fill="#B23F17"><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.74;1" dur="1.4s" begin="0s"/></path><rect x="40" y="160" width="230" height="150" rx="12" fill="#E2EADF" stroke="#C9D8C6" stroke-width="4"/><rect x="300" y="160" width="110" height="190" rx="10" fill="#E9D3B0"/><circle cx="390" cy="260" r="8" fill="#5A3A24"/><rect x="430" y="170" width="60" height="80" rx="8" fill="#E2EADF"/><path d="M446 196 L474 196 L470 228 L450 228 Z" fill="#5A3A24"/></svg></div>
+<div class="fragment col" style="gap:14px"><p class="lbl an">Our analysis</p><p style="font-family:'Gloock',Georgia,serif;font-size:44px;line-height:1.15">People are not only buying coffee here. They are buying the counter.</p></div>
+</div></div></div>
+<p class="source">Yelp (2026), Farmers Horse Coffee, Boston. A short walk from Northeastern and Berklee.</p>
+<aside>SPEAKER: Kanika
+TIMING: 2:40 to 3:25 (45 seconds)
+CLICKS: One click shows ‘Our analysis’ at the end.
+SAY: Doors open. Farmers Horse Coffee opened in 2014, a short walk from here. It serves only Ethiopian coffee, from the owner’s home country, roasted fresh every morning at a local roaster, and ten cents from every cup goes back to the farmers. One storefront, a handful of staff, mostly students and commuters. [Click] And this is our read, not a fact: people aren’t only buying coffee here, they’re buying the counter, the conversation and the story. Keep that in mind, because any change that damages it damages the product.</aside>
+</section></template>
+<template data-id="rush"><section id="rush" class="dark" data-transition="magic">
+<p class="stamp">07:30 AM · <b>UNFREEZE</b> · THE RUSH</p>
+<div class="rail"><div class="seg u"></div><div class="seg c dim"></div><div class="seg r dim"></div></div>
+<div class="mk" style="left:1260px"></div>
+<iframe class="embed" style="position:absolute;left:800px;top:240px;width:992px;height:660px;border:0;background:transparent" data-src="&lt;style&gt;html,body{margin:0;height:100%;overflow:hidden;background:transparent}canvas{display:block}&lt;/style&gt;&lt;canvas id=&quot;c&quot;&gt;&lt;/canvas&gt;&lt;script&gt;
+var W=992,H=660,c=document.getElementById(&#x27;c&#x27;),x=c.getContext(&#x27;2d&#x27;),S=1;
+function fit(){S=Math.min(innerWidth/W,innerHeight/H);var d=window.devicePixelRatio||1;c.width=W*S*d;c.height=H*S*d;c.style.width=W*S+&#x27;px&#x27;;c.style.height=H*S+&#x27;px&#x27;;x.setTransform(S*d,0,0,S*d,0,0)}
+addEventListener(&#x27;resize&#x27;,fit);fit();
+var K={panel:&#x27;#2F241D&#x27;,ink:&#x27;#F5EEE3&#x27;,crema:&#x27;#E9D3B0&#x27;,rust:&#x27;#E2683D&#x27;,green:&#x27;#8FBF9F&#x27;,gold:&#x27;#D9982E&#x27;,mute:&#x27;#B9A48C&#x27;,wood:&#x27;#5A3A24&#x27;};
+var FONT=&#x27;system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif&#x27;;
+var P=[],nextA=0.6,served=0,gone=0,svc=null,CX=760,QY=430,GAP=78,MAXQ=6,SVC=3.6,last=null;
+var PH=[&#x27;Greet&#x27;,&#x27;Take order&#x27;,&#x27;Take payment&#x27;,&#x27;Make drink&#x27;];
+function queued(){return P.filter(function(p){return p.st===&#x27;walk&#x27;||p.st===&#x27;wait&#x27;})}
+function spawn(){P.push({x:-40,y:QY,st:&#x27;walk&#x27;,a:1,t:0})}
+function step(dt){
+ nextA-=dt; if(nextA&lt;=0){spawn();nextA=1.5+Math.random()*1.3}
+ var q=queued();
+ q.forEach(function(p,i){var tx=CX-90-i*GAP;
+  if(p.st===&#x27;walk&#x27;){ if(i&gt;=MAXQ&amp;&amp;p.x&gt;=tx-4){p.st=&#x27;look&#x27;;p.t=0}else{p.x=Math.min(tx,p.x+150*dt); if(p.x&gt;=tx-1&amp;&amp;i===0&amp;&amp;!svc){p.st=&#x27;wait&#x27;;svc={p:p,t:0}}}}
+  else if(p.st===&#x27;wait&#x27;){p.x+= (tx-p.x)*Math.min(1,dt*6)}
+ });
+ P.forEach(function(p){
+  if(p.st===&#x27;look&#x27;){p.t+=dt;if(p.t&gt;0.9){p.st=&#x27;leave&#x27;;gone++}}
+  else if(p.st===&#x27;leave&#x27;){p.y+=110*dt;p.x-=90*dt;p.a-=0.7*dt}
+  else if(p.st===&#x27;exit&#x27;){p.x+=170*dt;p.y+=60*dt;p.a-=0.9*dt}
+ });
+ if(svc){svc.t+=dt;if(svc.t&gt;=SVC){svc.p.st=&#x27;exit&#x27;;served++;svc=null}}
+ if(!svc){var f=queued()[0];if(f&amp;&amp;f.x&gt;=CX-92){f.st=&#x27;wait&#x27;;svc={p:f,t:0}}}
+ P=P.filter(function(p){return p.a&gt;0&amp;&amp;p.x&lt;W+60});
+}
+function person(p,col){x.globalAlpha=Math.max(0,p.a);x.fillStyle=col;x.beginPath();x.arc(p.x,p.y-74,17,0,7);x.fill();
+ x.beginPath();x.moveTo(p.x-22,p.y);x.lineTo(p.x-22,p.y-36);x.quadraticCurveTo(p.x-22,p.y-54,p.x,p.y-54);x.quadraticCurveTo(p.x+22,p.y-54,p.x+22,p.y-36);x.lineTo(p.x+22,p.y);x.closePath();x.fill();x.globalAlpha=1}
+function draw(){
+ x.clearRect(0,0,W,H);
+ x.fillStyle=K.panel;x.beginPath();x.roundRect(0,0,W,H,28);x.fill();
+ x.fillStyle=K.wood;x.fillRect(30,QY+4,W-60,6);
+ x.fillStyle=K.wood;x.beginPath();x.roundRect(CX+20,QY-150,190,154,14);x.fill();
+ x.fillStyle=K.crema;x.beginPath();x.arc(CX+115,QY-200,26,0,7);x.fill();
+ var ph=svc?Math.min(3,Math.floor(svc.t/(SVC/4))):-1;
+ for(var i=0;i&lt;4;i++){x.strokeStyle=i&lt;=ph?K.gold:&#x27;#4A3A30&#x27;;x.lineWidth=12;x.beginPath();x.arc(CX+115,QY-200,48,-Math.PI/2+i*Math.PI/2+0.08,-Math.PI/2+(i+1)*Math.PI/2-0.08);x.stroke()}
+ x.font=&#x27;600 26px &#x27;+FONT;x.textAlign=&#x27;center&#x27;;x.fillStyle=K.ink;x.fillText(ph&gt;=0?&#x27;Now: &#x27;+PH[ph]:&#x27;Waiting&#x27;,CX+115,QY-268);
+ P.forEach(function(p){person(p,p.st===&#x27;leave&#x27;||p.st===&#x27;look&#x27;?K.rust:(p.st===&#x27;exit&#x27;?K.green:K.crema))});
+ x.textAlign=&#x27;left&#x27;;x.font=&#x27;600 26px &#x27;+FONT;
+ x.fillStyle=K.mute;x.fillText(&#x27;IN LINE&#x27;,40,60);x.fillText(&#x27;SERVED&#x27;,240,60);x.fillText(&#x27;WALKED AWAY&#x27;,420,60);
+ x.font=&#x27;700 56px &#x27;+FONT;x.fillStyle=K.ink;x.fillText(String(queued().length),40,122);x.fillStyle=K.green;x.fillText(String(served),240,122);x.fillStyle=K.rust;x.fillText(String(gone),420,122);
+ x.font=&#x27;500 24px &#x27;+FONT;x.fillStyle=K.mute;x.fillText(&#x27;One barista, four jobs per customer. Arrivals come a bit faster than service.&#x27;,40,H-36);
+}
+function loop(ts){if(last==null)last=ts;var dt=Math.min(0.05,(ts-last)/1000);last=ts;step(dt);draw();requestAnimationFrame(loop)}
+for(var w=0;w&lt;6;w++){spawn();P[P.length-1].x=CX-90-w*GAP}
+requestAnimationFrame(loop);
+&lt;/script&gt;" title="Live simulation"></iframe>
+<div class="col" style="width:620px">
+<h2 class="a" style="--i:0">One counter, four jobs</h2>
+<p class="lede a" style="--i:1">Greeting, taking the order, taking payment and making the drink all happen at one spot.</p>
+<div class="a" style="--i:2;margin-top:36px;border-left:6px solid #D9982E;padding-left:24px"><p class="mono" style="color:#D9982E">Bottleneck</p><p class="txt" style="margin-top:8px">The one step everyone has to squeeze through. Here, it is the counter.</p></div>
+<div class="a" style="--i:3;margin-top:40px"><p class="lbl il">Illustrative simulation</p><p class="small" style="margin-top:12px">Speeds are made up to show the mechanism. This is not café data.</p></div>
+</div>
+<aside>SPEAKER: Kanika
+TIMING: 3:25 to 4:40 (75 seconds)
+CLICKS: None. The simulation runs on its own. Point at the ring around the barista and the red figures leaving.
+SAY: Here’s the core problem, running live. One barista. For every customer they greet, take the order, take payment and make the drink. That ring shows which of the four jobs they’re on. Now watch the line. When people arrive a little faster than the counter can serve them, the line fills up, and look, the red figures look at the line and leave. Everything has to squeeze through one counter. That’s what we mean by a bottleneck. To be clear, the speeds in this simulation are made up. It shows the mechanism, not the café’s real numbers. Finding the real numbers is the first step of our plan.</aside>
+</section></template>
+<template data-id="evidence"><section id="evidence" class="foot" data-transition="magic">
+<p class="stamp">07:45 AM · <b>UNFREEZE</b> · WHAT WE CAN PROVE</p>
+<div class="rail"><div class="seg u"></div><div class="seg c dim"></div><div class="seg r dim"></div></div>
+<div class="mk" style="left:1277px"></div>
+<h2 class="a" style="--i:0">Three receipts, one honest limit</h2>
+<div class="body"><div class="row" style="align-items:stretch"><div class="ticket a d" style="--i:2;flex:1;gap:16px"><div style="display:flex;justify-content:space-between;align-items:center"><p class="mono" style="color:#6B5A4C">Receipt 01</p><div class="chip "><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.8-.9L3 21l2-5.2A8.4 8.4 0 1 1 21 11.5z"/></svg></div></div><h3>The reviews</h3><p class="txt">Several hundred reviews keep naming the same two things: a long line, and very little seating.</p><p class="lbl ev" style="margin-top:auto">Public evidence</p></div><div class="ticket a d" style="--i:3;flex:1;gap:16px"><div style="display:flex;justify-content:space-between;align-items:center"><p class="mono" style="color:#6B5A4C">Receipt 02</p><div class="chip "><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="M15.5 15.5L21 21"/></svg></div></div><h3>The listings</h3><p class="txt">Ordering directories list this café with mobile ordering unavailable, but list it for nearby shops.</p><p class="lbl ev" style="margin-top:auto">Public evidence</p></div><div class="ticket a d" style="--i:4;flex:1;gap:16px"><div style="display:flex;justify-content:space-between;align-items:center"><p class="mono" style="color:#6B5A4C">Receipt 03</p><div class="chip "><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg></div></div><h3>The block</h3><p class="txt">Tatte, Pavement, Caffè Nero and national chains nearby offer some mix of apps, loyalty and delivery.</p><p class="lbl ev" style="margin-top:auto">Public evidence</p></div></div></div>
+<div class="callout fragment" style=""><div class="chip "><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3L2 20.5h20z"/><path d="M12 9.5v5"/><path d="M12 17.6v.1"/></svg></div><p class="tk">Reviews prove people <b>wait</b>. They cannot prove anyone <b>left</b>. Counting that is week one of our plan.</p></div>
+<p class="source">Yelp (2026); public ordering directories; competitor scan along Massachusetts Avenue.</p>
+<aside>SPEAKER: Kanika
+TIMING: 4:40 to 5:30 (50 seconds)
+CLICKS: One click shows the honest limit at the bottom.
+SAY: So what do we actually know? Three receipts. One: several hundred reviews keep naming the same two things, a long line and almost nowhere to sit. Two: ordering directories list this café with mobile ordering unavailable, while they list it for the shops next door. Three: Tatte, Pavement, Caffè Nero and the chains on the same stretch all offer apps, loyalty or delivery. [Click] Now the honest limit. Reviews prove people wait. They cannot prove anyone walked away. So we treat lost sales as a question to measure, not a fact.</aside>
+</section></template>
+<template data-id="worth"><section id="worth" class="foot" data-transition="magic">
+<p class="stamp">08:00 AM · <b>UNFREEZE</b> · WHAT THE LINE MIGHT COST</p>
+<div class="rail"><div class="seg u"></div><div class="seg c dim"></div><div class="seg r dim"></div></div>
+<div class="mk" style="left:1294px"></div>
+<h2 class="a" style="--i:0">What the line might be worth, if our guesses hold</h2>
+<div class="body" style="gap:36px">
+<div class="row" style="gap:18px;align-items:stretch"><div class="card a p" style="--i:2;flex:1;gap:12px;padding:30px 24px;align-items:flex-start"><p class="big" style="font-size:96px">5</p><p class="small" style="color:#241A14">walk away per peak hour</p><p class="lbl as" style="font-size:24px">Assumption</p></div><p class="big a f" style="--i:3;font-size:72px;align-self:center;color:#6B5A4C">×</p><div class="card a p" style="--i:4;flex:1;gap:12px;padding:30px 24px;align-items:flex-start"><p class="big" style="font-size:96px">3</p><p class="small" style="color:#241A14">peak hours a day</p><p class="lbl as" style="font-size:24px">Assumption</p></div><p class="big a f" style="--i:5;font-size:72px;align-self:center;color:#6B5A4C">×</p><div class="card a p" style="--i:6;flex:1;gap:12px;padding:30px 24px;align-items:flex-start"><p class="big" style="font-size:96px">$6.50</p><p class="small" style="color:#241A14">average ticket</p><p class="lbl ev" style="font-size:24px">Public evidence</p></div><p class="big a f" style="--i:7;font-size:72px;align-self:center;color:#6B5A4C">×</p><div class="card a p" style="--i:8;flex:1;gap:12px;padding:30px 24px;align-items:flex-start"><p class="big n" style="font-size:96px">300</p><p class="small" style="color:#241A14">trading days a year</p><p class="lbl as" style="font-size:24px">Assumption</p></div><p class="big a f" style="--i:9;font-size:72px;align-self:center;color:#6B5A4C">=</p>
+<div class="card ink a p" style="--i:10;flex:1.4;justify-content:center;gap:12px;padding:30px"><p class="big" style="font-size:104px;color:#D9982E">$29,250</p><p class="small" style="color:#E9D3B0">a year in demand that may never reach the counter</p><p class="lbl il" style="font-size:24px">Illustrative</p></div>
+</div>
+<p class="txt a f" style="--i:11">5 × 3 = 15 people a day. 300 days is six days a week for fifty weeks. Not a forecast, and not confirmed lost revenue.</p>
+</div>
+<div class="callout fragment" style=""><div class="chip "><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21.5h4"/><path d="M12 2.5a6.5 6.5 0 0 0-4 11.6c.7.6 1 1.4 1 2.4V17h6v-.5c0-1 .4-1.8 1-2.4a6.5 6.5 0 0 0-4-11.6z"/></svg></div><p class="tk">Even at half that rate, it is about $14,625 a year for a one-shop business. <i>(Our arithmetic.)</i></p></div>
+<p class="source">Average ticket: PYMNTS (2019), independent shops on the JOE network. Every other input is our stated assumption.</p>
+<aside>SPEAKER: Kanika
+TIMING: 5:30 to 6:30 (60 seconds)
+CLICKS: One click shows the ‘half the rate’ line.
+SAY: So how big could this be? Here’s the multiplication, and I’ll be honest about each piece. Five people walking away per peak hour, that’s our guess. Three peak hours a day, also our guess. Six fifty average ticket, that one’s real, it’s the reported average at independent shops on the JOE network. Three hundred trading days, six days a week for fifty weeks. Multiply it out and you get about twenty-nine thousand dollars a year. That is illustrative, not a forecast. [Click] Even at half that rate, it’s around fourteen and a half thousand, which matters a lot for one shop. And the first thing our plan does is replace every guess with a real count.</aside>
+</section></template>
+<template data-id="whynow"><section id="whynow" class="foot" data-transition="magic">
+<p class="stamp">08:15 AM · <b>UNFREEZE</b> · WHY THIS YEAR</p>
+<div class="rail"><div class="seg u"></div><div class="seg c dim"></div><div class="seg r dim"></div></div>
+<div class="mk" style="left:1311px"></div>
+<h2 class="a" style="--i:0">Two pressures squeeze the same counter</h2>
+<div class="body"><div class="row" style="gap:0;align-items:stretch">
+<div class="card a l slow" style="--i:1;flex:1;gap:16px;border-radius:22px 0 0 22px;border-right:none"><p class="mono" style="color:#3D6B4F">Pressure 01 · Demand</p><h3>Ordering ahead is now expected</h3><p class="txt">And this café’s core customers, students between classes, are the least willing to wait.</p></div>
+<div class="col a p" style="--i:4;width:420px;background:#241A14;justify-content:center;align-items:center;gap:14px;padding:36px"><p class="mono" style="color:#D9982E;text-align:center">Squeezed</p><p class="big" style="font-size:56px;color:#F5EEE3;text-align:center">Menu price</p><p class="small" style="color:#E9D3B0;text-align:center">Students cap what a coffee can cost</p></div>
+<div class="card a r slow" style="--i:1;flex:1;gap:16px;border-radius:0 22px 22px 0;border-left:none"><p class="mono" style="color:#B23F17">Pressure 02 · Costs</p><h3>Coffee and wages both went up</h3>
+<div style="display:flex;gap:28px;align-items:flex-end"><div><p class="big" style="font-size:64px;color:#B23F17">$4.41</p><p class="small">per lb, arabica record, Feb 2025</p></div><div><p class="big n" style="font-size:64px;color:#B23F17">19</p><p class="small">states raised minimum wage</p></div></div>
+<p class="small">2026 prices stay near double what cafés built their menus on.</p></div>
+</div></div>
+<div class="callout fragment" style=""><div class="chip "><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><p class="tk">The only lever left is <b>throughput</b>: serving more of the people who are already in line.</p></div>
+<p class="source">Novatab (2026), Coffee shop profit margins in 2026. <span style="font-family:'IBM Plex Mono',monospace">Public evidence</span></p>
+<aside>SPEAKER: Kanika
+TIMING: 6:30 to 7:20 (50 seconds)
+CLICKS: One click shows the throughput line.
+SAY: Why does this matter this year? Two pressures, squeezing from both sides. On one side, demand changed. Ordering ahead is now expected, and this café’s customers, students with ten minutes between classes, are the least patient group there is. On the other side, costs went up. Arabica coffee hit a record of about four forty-one a pound in February 2025, and minimum wage went up in nineteen states. In the middle, the menu price, which students won’t let rise much. [Click] So the only lever left is throughput, serving more of the people already in line. Krisha, over to you.</aside>
+</section></template>
+<template data-id="seats"><section id="seats" data-transition="magic">
+<p class="stamp">08:30 AM · <b>UNFREEZE</b> · WHO IS AT THE COUNTER</p>
+<div class="rail"><div class="seg u"></div><div class="seg c dim"></div><div class="seg r dim"></div></div>
+<div class="mk" style="left:1328px"></div>
+<h2 class="a" style="--i:0">Five seats at one counter</h2>
+<p class="lede a" style="--i:1;width:1500px">A <b style="color:#241A14">stakeholder</b> is anyone who gains or loses when something changes. We judged the change from each seat: what they would praise, and what worries them.</p>
+<div class="body" style="gap:8px"><div class="a f" style="--i:2"><svg aria-label="A counter seen from above with five seats lighting up one by one" viewBox="0 0 1664 300" width="1664" height="300" xmlns="http://www.w3.org/2000/svg"><rect x="60" y="40" width="1544" height="90" rx="45" fill="#5A3A24"/><rect x="60" y="40" width="1544" height="22" rx="11" fill="#7A5236"/><g><circle cx="200" cy="210" r="56" fill="#E9D3B0"/><circle cx="200" cy="210" r="56" fill="none" stroke="#D9982E" stroke-width="10"><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.15;1" dur="2.2s" begin="0s"/></circle></g><g><circle cx="516" cy="210" r="56" fill="#E9D3B0"/><circle cx="516" cy="210" r="56" fill="none" stroke="#D9982E" stroke-width="10"><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.30;1" dur="2.2s" begin="0s"/></circle></g><g><circle cx="832" cy="210" r="56" fill="#E9D3B0"/><circle cx="832" cy="210" r="56" fill="none" stroke="#D9982E" stroke-width="10"><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.45;1" dur="2.2s" begin="0s"/></circle></g><g><circle cx="1148" cy="210" r="56" fill="#E9D3B0"/><circle cx="1148" cy="210" r="56" fill="none" stroke="#D9982E" stroke-width="10"><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.60;1" dur="2.2s" begin="0s"/></circle></g><g><circle cx="1464" cy="210" r="56" fill="#E9D3B0"/><circle cx="1464" cy="210" r="56" fill="none" stroke="#D9982E" stroke-width="10"><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.75;1" dur="2.2s" begin="0s"/></circle></g></svg></div><div style="display:flex;justify-content:center"><div class="col a" style="--i:3;width:316px;align-items:center;text-align:center;gap:6px"><h3 style="font-size:32px">Owner</h3><p class="mono" style="color:#6B5A4C">Manager and money</p></div><div class="col a" style="--i:4;width:316px;align-items:center;text-align:center;gap:6px"><h3 style="font-size:32px">Lead barista</h3><p class="mono" style="color:#6B5A4C">Employee</p></div><div class="col a" style="--i:5;width:316px;align-items:center;text-align:center;gap:6px"><h3 style="font-size:32px">Student regular</h3><p class="mono" style="color:#6B5A4C">Customer in a hurry</p></div><div class="col a" style="--i:6;width:316px;align-items:center;text-align:center;gap:6px"><h3 style="font-size:32px">Walk-in regular</h3><p class="mono" style="color:#6B5A4C">Customer who never asked</p></div><div class="col a" style="--i:7;width:316px;align-items:center;text-align:center;gap:6px"><h3 style="font-size:32px">Roaster & growers</h3><p class="mono" style="color:#6B5A4C">Supply chain</p></div></div></div>
+<p class="small a f" style="--i:9;margin-top:24px">Each seat’s needs come from our stakeholder table. We mark which are public evidence and which are our assumptions.</p>
+<aside>SPEAKER: Krisha
+TIMING: 9:00 to 9:40 (40 seconds)
+CLICKS: None. Seats light up on their own.
+SAY: Thanks Kanika. Before we pick any tool, we sit in every seat at this counter. A stakeholder is just anyone who gains or loses when something changes. We picked five that fit this café: the owner, who carries the money risk; the lead barista, whose job changes most; the student in a hurry; the walk-in regular who never asked for an app; and the roaster and coffee growers behind the cup. For each one, I’ll tell you what they’d praise, what worries them, and whether we know that from evidence or are assuming it.</aside>
+</section></template>
+<template data-id="job"><section id="job" class="foot" data-transition="magic">
+<p class="stamp">08:40 AM · <b>UNFREEZE</b> · THE JOB THAT CHANGES</p>
+<div class="rail"><div class="seg u"></div><div class="seg c dim"></div><div class="seg r dim"></div></div>
+<div class="mk" style="left:1345px"></div>
+<h2 class="a" style="--i:0">Two of the four jobs move to the phone</h2>
+<div class="body"><div class="row" style="gap:36px;align-items:center">
+<div class="card a l" style="--i:1;width:470px;gap:16px;padding:30px"><p class="mono" style="color:#6B5A4C">Barista today</p><div class="" style=""><div style="display:flex;align-items:center;gap:18px;background:#FFFAF2;border:2px solid #E4D5C0;border-radius:40px;padding:10px 26px 10px 10px"><p class="key" style="width:52px;height:52px;font-size:24px">1</p><p style="font-size:28px;font-weight:600">Greet</p></div></div><div class="cut" style="--cut:1.8s"><div style="display:flex;align-items:center;gap:18px;background:#FFFAF2;border:2px solid #E4D5C0;border-radius:40px;padding:10px 26px 10px 10px"><p class="key" style="width:52px;height:52px;font-size:24px">2</p><p style="font-size:28px;font-weight:600">Take the order</p></div></div><div class="cut" style="--cut:2.0s"><div style="display:flex;align-items:center;gap:18px;background:#FFFAF2;border:2px solid #E4D5C0;border-radius:40px;padding:10px 26px 10px 10px"><p class="key" style="width:52px;height:52px;font-size:24px">3</p><p style="font-size:28px;font-weight:600">Take payment</p></div></div><div class="" style=""><div style="display:flex;align-items:center;gap:18px;background:#FFFAF2;border:2px solid #E4D5C0;border-radius:40px;padding:10px 26px 10px 10px"><p class="key" style="width:52px;height:52px;font-size:24px">4</p><p style="font-size:28px;font-weight:600">Make the drink</p></div></div></div>
+<div class="col a f" style="--i:3;align-items:center;gap:8px;width:90px"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:64px;height:64px;color:#3D6B4F"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg><p class="mono" style="color:#3D6B4F">moves</p></div>
+<div class="card mint a r" style="--i:2;width:420px;gap:16px;padding:30px"><p class="mono" style="color:#3D6B4F">Phone, for some customers</p><div class="a r" style="--i:18"><div style="display:flex;align-items:center;gap:18px;background:#E2EADF;border:2px solid #3D6B4F;border-radius:40px;padding:10px 26px 10px 10px"><p class="key" style="width:52px;height:52px;font-size:24px;background:#3D6B4F">2</p><p style="font-size:28px;font-weight:600">Take the order</p></div></div><div class="a r" style="--i:20"><div style="display:flex;align-items:center;gap:18px;background:#E2EADF;border:2px solid #3D6B4F;border-radius:40px;padding:10px 26px 10px 10px"><p class="key" style="width:52px;height:52px;font-size:24px;background:#3D6B4F">3</p><p style="font-size:28px;font-weight:600">Take payment</p></div></div></div>
+<div class="col" style="flex:1;gap:22px">
+<p class="a f" style="--i:5;font-family:'Gloock',Georgia,serif;font-size:44px;line-height:1.15">It does not remove the barista. It changes what the barista is for.</p>
+<p class="lbl an a f" style="--i:6">Our goal: redistribution, not efficiency</p>
+</div></div>
+<div class="fragment" style="display:flex;gap:24px;align-items:center;margin-top:48px;border-left:6px solid #3D6B4F;padding-left:24px"><p class="lbl ev">Public evidence</p><p class="txt" style="color:#241A14;flex:1">Done badly, it goes wrong in a known way: reporting on Starbucks describes baristas serving the line, the mobile queue and delivery all at once.</p></div>
+</div>
+<p class="source">Quartz (2026), Starbucks baristas don’t just make coffee. They run 3 restaurants at once.</p>
+<aside>SPEAKER: Krisha
+TIMING: 9:40 to 10:30 (50 seconds)
+CLICKS: None for the animation: jobs 2 and 3 fade from the barista and appear on the phone by themselves. One click shows the Starbucks evidence.
+SAY: Here’s what actually changes about the work. Today a barista does four jobs per customer: greet, take the order, take payment, make the drink. With mobile ordering, watch, jobs two and three move to the phone, for the customers who choose it. So this does not remove the barista. It changes what the barista is for: more time greeting and making, less time at the register. That’s our design goal, redistribution, not efficiency. [Click] And we know how it goes wrong if it’s done badly: reporting on Starbucks describes baristas basically running three restaurants at once, the line, the mobile queue and delivery.</aside>
+</section></template>
+<template data-id="owner"><section id="owner" class="foot" data-transition="magic">
+<p class="stamp">08:50 AM · <b>UNFREEZE</b> · SEAT 1</p>
+<div class="rail"><div class="seg u"></div><div class="seg c dim"></div><div class="seg r dim"></div></div>
+<div class="mk" style="left:1362px"></div>
+<div style="position:absolute;left:128px;top:128px;width:220px;height:28px;display:flex;gap:16px"><div style="width:28px;height:28px;border-radius:50%;background:#241A14"></div><div style="width:28px;height:28px;border-radius:50%;background:#E4D5C0"></div><div style="width:28px;height:28px;border-radius:50%;background:#E4D5C0"></div><div style="width:28px;height:28px;border-radius:50%;background:#E4D5C0"></div><div style="width:28px;height:28px;border-radius:50%;background:#E4D5C0"></div></div><div id="seatsel" style="position:absolute;left:122px;top:122px;width:40px;height:40px;border-radius:50%;border:4px solid #D9982E;box-sizing:border-box"></div>
+<div class="row" style="flex:1;gap:64px;margin-top:72px;align-items:center">
+<div class="col" style="width:560px;gap:20px">
+<p class="mono a" style="--i:0;color:#6B5A4C">Seat 1 of 5 · Manager and money</p>
+<h2 class="a" style="--i:1">The owner</h2>
+<div class="a" style="--i:2;margin-top:12px;border-left:6px solid #D9982E;padding-left:22px"><p class="mono" style="color:#6B5A4C">What they need</p><p style="font-size:30px;line-height:1.35;margin-top:8px">No monthly subscription, no long contract, no big upfront spend, and a decision he can undo.</p></div>
+<p class="lbl as a f" style="--i:3">Assumption</p>
+<p class="small a f" style="--i:3">From one location and thin margins. Needs an interview.</p>
+</div>
+<div class="row" style="flex:1;gap:28px">
+<div class="col" style="flex:1;gap:18px"><p class="mono a f" style="--i:3;color:#3D6B4F">Would praise</p><div class="card praise a l" style="--i:4;gap:10px;padding:24px 28px"><p style="font-size:28px;line-height:1.35;color:#241A14">No monthly software fee is published for JOE or for Square’s free tier.</p></div><div class="card praise a l" style="--i:6;gap:10px;padding:24px 28px"><p style="font-size:28px;line-height:1.35;color:#241A14">A twelve-week test for about $800 to $1,100.</p></div><div class="card praise a l" style="--i:8;gap:10px;padding:24px 28px"><p style="font-size:28px;line-height:1.35;color:#241A14">A stop rule agreed before any money is spent.</p></div></div>
+<div class="col" style="flex:1;gap:18px"><p class="mono a f" style="--i:3;color:#B23F17">Worries about</p><div class="card worry a r" style="--i:5;gap:10px;padding:24px 28px"><p style="font-size:28px;line-height:1.35;color:#241A14">JOE’s $500 one-time onboarding fee.</p></div><div class="card worry a r" style="--i:7;gap:10px;padding:24px 28px"><p style="font-size:28px;line-height:1.35;color:#241A14">A 5% charge on sales JOE brings in, and nobody can yet say which sales count.</p></div><div class="card worry a r" style="--i:9;gap:10px;padding:24px 28px"><p style="font-size:28px;line-height:1.35;color:#241A14">Lock-in: Toast and Clover contracts commonly run 2 to 3 years or 36 months.</p></div></div>
+</div></div>
+<p class="source">Praise and worries are our analysis of this seat, built on the facts in our report.</p>
+<aside>SPEAKER: Krisha
+TIMING: 10:30 to 11:20 (50 seconds)
+CLICKS: None. Praise slides in from the left, worries from the right.
+SAY: Seat one, the owner. He carries the money risk, so what he needs is no monthly subscription, no long contract, no big upfront spend, and a decision he can undo. Honestly, that need is our assumption, based on one location and thin margins, so it needs an interview. What would he praise? No monthly software fee for JOE or Square’s free tier, a twelve-week test for under eleven hundred dollars, and a stop rule agreed before spending anything. What worries him? JOE’s five hundred dollar onboarding fee, a five percent charge on sales JOE brings in that nobody can define yet, and getting locked into a long contract.</aside>
+</section></template>
+<template data-id="barista"><section id="barista" class="foot" data-transition="magic">
+<p class="stamp">09:00 AM · <b>UNFREEZE</b> · SEAT 2</p>
+<div class="rail"><div class="seg u"></div><div class="seg c dim"></div><div class="seg r dim"></div></div>
+<div class="mk" style="left:1380px"></div>
+<div style="position:absolute;left:128px;top:128px;width:220px;height:28px;display:flex;gap:16px"><div style="width:28px;height:28px;border-radius:50%;background:#241A14"></div><div style="width:28px;height:28px;border-radius:50%;background:#241A14"></div><div style="width:28px;height:28px;border-radius:50%;background:#E4D5C0"></div><div style="width:28px;height:28px;border-radius:50%;background:#E4D5C0"></div><div style="width:28px;height:28px;border-radius:50%;background:#E4D5C0"></div></div><div id="seatsel" style="position:absolute;left:166px;top:122px;width:40px;height:40px;border-radius:50%;border:4px solid #D9982E;box-sizing:border-box"></div>
+<div class="row" style="flex:1;gap:64px;margin-top:72px;align-items:center">
+<div class="col" style="width:560px;gap:20px">
+<p class="mono a" style="--i:0;color:#6B5A4C">Seat 2 of 5 · Employee</p>
+<h2 class="a" style="--i:1">The lead barista</h2>
+<div class="a" style="--i:2;margin-top:12px;border-left:6px solid #D9982E;padding-left:22px"><p class="mono" style="color:#6B5A4C">What they need</p><p style="font-size:30px;line-height:1.35;margin-top:8px">Not to be given a second job on top of the first, and clear rules on whose order comes next.</p></div>
+<p class="lbl as a f" style="--i:3">Assumption</p>
+<p class="small a f" style="--i:3">Supported by reporting on chains. Needs an interview.</p>
+</div>
+<div class="row" style="flex:1;gap:28px">
+<div class="col" style="flex:1;gap:18px"><p class="mono a f" style="--i:3;color:#3D6B4F">Would praise</p><div class="card praise a l" style="--i:4;gap:10px;padding:24px 28px"><p style="font-size:28px;line-height:1.35;color:#241A14">Designs the new workflow and runs the training, instead of having it handed down.</p></div><div class="card praise a l" style="--i:6;gap:10px;padding:24px 28px"><p style="font-size:28px;line-height:1.35;color:#241A14">Any barista can pause mobile ordering for 15 minutes, without asking.</p></div><div class="card praise a l" style="--i:8;gap:10px;padding:24px 28px"><p style="font-size:28px;line-height:1.35;color:#241A14">A cap: at most three mobile orders per 15-minute slot.</p></div></div>
+<div class="col" style="flex:1;gap:18px"><p class="mono a f" style="--i:3;color:#B23F17">Worries about</p><div class="card worry a r" style="--i:5;gap:10px;padding:24px 28px"><p style="font-size:28px;line-height:1.35;color:#241A14">A screen filling with tickets while a live customer waits in front of them.</p></div><div class="card worry a r" style="--i:7;gap:10px;padding:24px 28px"><p style="font-size:28px;line-height:1.35;color:#241A14">The Starbucks pattern: running three queues at once.</p></div><div class="card worry a r" style="--i:9;gap:10px;padding:24px 28px"><p style="font-size:28px;line-height:1.35;color:#241A14">Learning a new routine while the shop is under pressure.</p></div></div>
+</div></div>
+<p class="source">Praise and worries are our analysis of this seat, built on the facts in our report.</p>
+<aside>SPEAKER: Krisha
+TIMING: 11:20 to 12:10 (50 seconds)
+CLICKS: None. Praise slides in from the left, worries from the right.
+SAY: Seat two, the lead barista, the person whose working day changes most. They need not to be handed a second job on top of the first, and clear rules about whose order comes next. Again, that’s our assumption, backed by reporting on chains, and it needs an interview. They’d praise that they design the workflow and run the training, instead of having it dumped on them. Any barista can hit pause for fifteen minutes without asking, and there’s a cap of three mobile orders per fifteen minutes. The worry is the nightmare scenario: a screen filling with tickets while a real person waits right in front of them.</aside>
+</section></template>
+<template data-id="student"><section id="student" class="foot" data-transition="magic">
+<p class="stamp">09:10 AM · <b>UNFREEZE</b> · SEAT 3</p>
+<div class="rail"><div class="seg u"></div><div class="seg c dim"></div><div class="seg r dim"></div></div>
+<div class="mk" style="left:1397px"></div>
+<div style="position:absolute;left:128px;top:128px;width:220px;height:28px;display:flex;gap:16px"><div style="width:28px;height:28px;border-radius:50%;background:#241A14"></div><div style="width:28px;height:28px;border-radius:50%;background:#241A14"></div><div style="width:28px;height:28px;border-radius:50%;background:#241A14"></div><div style="width:28px;height:28px;border-radius:50%;background:#E4D5C0"></div><div style="width:28px;height:28px;border-radius:50%;background:#E4D5C0"></div></div><div id="seatsel" style="position:absolute;left:210px;top:122px;width:40px;height:40px;border-radius:50%;border:4px solid #D9982E;box-sizing:border-box"></div>
+<div class="row" style="flex:1;gap:64px;margin-top:72px;align-items:center">
+<div class="col" style="width:560px;gap:20px">
+<p class="mono a" style="--i:0;color:#6B5A4C">Seat 3 of 5 · Customer in a hurry</p>
+<h2 class="a" style="--i:1">The student regular</h2>
+<div class="a" style="--i:2;margin-top:12px;border-left:6px solid #D9982E;padding-left:22px"><p class="mono" style="color:#6B5A4C">What they need</p><p style="font-size:30px;line-height:1.35;margin-top:8px">Speed at a predictable time, especially in the gap between classes.</p></div>
+<p class="lbl ev a f" style="--i:3">Public evidence</p>
+<p class="small a f" style="--i:3">Reviews cite the wait. The campus calendar drives the rush.</p>
+</div>
+<div class="row" style="flex:1;gap:28px">
+<div class="col" style="flex:1;gap:18px"><p class="mono a f" style="--i:3;color:#3D6B4F">Would praise</p><div class="card praise a l" style="--i:4;gap:10px;padding:24px 28px"><p style="font-size:28px;line-height:1.35;color:#241A14">Order on the walk over, pick up and go.</p></div><div class="card praise a l" style="--i:6;gap:10px;padding:24px 28px"><p style="font-size:28px;line-height:1.35;color:#241A14">Skip the line the reviews keep complaining about.</p></div><div class="card praise a l" style="--i:8;gap:10px;padding:24px 28px"><p style="font-size:28px;line-height:1.35;color:#241A14">JOE already lists this café in its coffee app.</p></div></div>
+<div class="col" style="flex:1;gap:18px"><p class="mono a f" style="--i:3;color:#B23F17">Worries about</p><div class="card worry a r" style="--i:5;gap:10px;padding:24px 28px"><p style="font-size:28px;line-height:1.35;color:#241A14">A 10% convenience fee when paying by card: 65¢ on a $6.50 drink.</p></div><div class="card worry a r" style="--i:7;gap:10px;padding:24px 28px"><p style="font-size:28px;line-height:1.35;color:#241A14">Ordering ahead and still waiting.</p></div><div class="card worry a r" style="--i:9;gap:10px;padding:24px 28px"><p style="font-size:28px;line-height:1.35;color:#241A14">Avoiding the fee means preloading a balance first.</p></div></div>
+</div></div>
+<p class="source">Praise and worries are our analysis of this seat, built on the facts in our report.</p>
+<aside>SPEAKER: Krisha
+TIMING: 12:10 to 12:55 (45 seconds)
+CLICKS: None. Praise slides in from the left, worries from the right.
+SAY: Seat three, probably a lot of you: the student regular. What you need is speed at a predictable time, like the ten minutes between classes. That one’s backed by evidence, the reviews keep mentioning the wait. You’d love ordering on the walk over and skipping the line. But here’s a catch most people miss: with JOE, the customer pays a ten percent convenience fee when ordering ahead by card. On a six fifty drink that’s sixty-five cents. You can avoid it by preloading a balance, but that’s one more step. And the worst outcome is ordering ahead and still waiting.</aside>
+</section></template>
+<template data-id="regular"><section id="regular" class="foot" data-transition="magic">
+<p class="stamp">09:20 AM · <b>UNFREEZE</b> · SEAT 4</p>
+<div class="rail"><div class="seg u"></div><div class="seg c dim"></div><div class="seg r dim"></div></div>
+<div class="mk" style="left:1414px"></div>
+<div style="position:absolute;left:128px;top:128px;width:220px;height:28px;display:flex;gap:16px"><div style="width:28px;height:28px;border-radius:50%;background:#241A14"></div><div style="width:28px;height:28px;border-radius:50%;background:#241A14"></div><div style="width:28px;height:28px;border-radius:50%;background:#241A14"></div><div style="width:28px;height:28px;border-radius:50%;background:#241A14"></div><div style="width:28px;height:28px;border-radius:50%;background:#E4D5C0"></div></div><div id="seatsel" style="position:absolute;left:254px;top:122px;width:40px;height:40px;border-radius:50%;border:4px solid #D9982E;box-sizing:border-box"></div>
+<div class="row" style="flex:1;gap:64px;margin-top:72px;align-items:center">
+<div class="col" style="width:560px;gap:20px">
+<p class="mono a" style="--i:0;color:#6B5A4C">Seat 4 of 5 · Customer who never asked</p>
+<h2 class="a" style="--i:1">The walk-in regular</h2>
+<div class="a" style="--i:2;margin-top:12px;border-left:6px solid #D9982E;padding-left:22px"><p class="mono" style="color:#6B5A4C">What they need</p><p style="font-size:30px;line-height:1.35;margin-top:8px">The counter relationship, exactly as it is today.</p></div>
+<p class="lbl ev a f" style="--i:3">Public evidence</p>
+<p class="small a f" style="--i:3">Reviews praise the personal service more than anything else.</p>
+</div>
+<div class="row" style="flex:1;gap:28px">
+<div class="col" style="flex:1;gap:18px"><p class="mono a f" style="--i:3;color:#3D6B4F">Would praise</p><div class="card praise a l" style="--i:4;gap:10px;padding:24px 28px"><p style="font-size:28px;line-height:1.35;color:#241A14">Walk-in ordering does not change at all.</p></div><div class="card praise a l" style="--i:6;gap:10px;padding:24px 28px"><p style="font-size:28px;line-height:1.35;color:#241A14">A posted rule: the person in front of the counter is served first.</p></div><div class="card praise a l" style="--i:8;gap:10px;padding:24px 28px"><p style="font-size:28px;line-height:1.35;color:#241A14">Every order is handed over by name, out loud.</p></div></div>
+<div class="col" style="flex:1;gap:18px"><p class="mono a f" style="--i:3;color:#B23F17">Worries about</p><div class="card worry a r" style="--i:5;gap:10px;padding:24px 28px"><p style="font-size:28px;line-height:1.35;color:#241A14">Being skipped in favour of phone orders.</p></div><div class="card worry a r" style="--i:7;gap:10px;padding:24px 28px"><p style="font-size:28px;line-height:1.35;color:#241A14">The café slowly losing its personal character.</p></div></div>
+</div></div>
+<p class="source">Praise and worries are our analysis of this seat, built on the facts in our report.</p>
+<aside>SPEAKER: Krisha
+TIMING: 12:55 to 13:35 (40 seconds)
+CLICKS: None. Praise slides in from the left, worries from the right.
+SAY: Seat four, the walk-in regular, the person who never asked for an app. They need the counter relationship to stay exactly as it is, and the reviews back that up, personal service is the most praised thing about this café. They’d praise that walk-in ordering doesn’t change at all, that there’s a posted rule saying the person at the counter goes first, and that every order is handed over by name. What worries them? Being skipped for someone on a phone, and the café slowly losing its character.</aside>
+</section></template>
+<template data-id="supply"><section id="supply" class="foot" data-transition="magic">
+<p class="stamp">09:30 AM · <b>UNFREEZE</b> · SEAT 5</p>
+<div class="rail"><div class="seg u"></div><div class="seg c dim"></div><div class="seg r dim"></div></div>
+<div class="mk" style="left:1431px"></div>
+<div style="position:absolute;left:128px;top:128px;width:220px;height:28px;display:flex;gap:16px"><div style="width:28px;height:28px;border-radius:50%;background:#241A14"></div><div style="width:28px;height:28px;border-radius:50%;background:#241A14"></div><div style="width:28px;height:28px;border-radius:50%;background:#241A14"></div><div style="width:28px;height:28px;border-radius:50%;background:#241A14"></div><div style="width:28px;height:28px;border-radius:50%;background:#241A14"></div></div><div id="seatsel" style="position:absolute;left:298px;top:122px;width:40px;height:40px;border-radius:50%;border:4px solid #D9982E;box-sizing:border-box"></div>
+<div class="row" style="flex:1;gap:64px;margin-top:72px;align-items:center">
+<div class="col" style="width:560px;gap:20px">
+<p class="mono a" style="--i:0;color:#6B5A4C">Seat 5 of 5 · Supply chain</p>
+<h2 class="a" style="--i:1">Roaster & growers</h2>
+<div class="a" style="--i:2;margin-top:12px;border-left:6px solid #D9982E;padding-left:22px"><p class="mono" style="color:#6B5A4C">What they need</p><p style="font-size:30px;line-height:1.35;margin-top:8px">The roaster wants steadier daily volumes. The growers want cup volume to hold up.</p></div>
+<p class="lbl as a f" style="--i:3">Assumption, plus one public fact</p>
+<p class="small a f" style="--i:3">The roaster’s need is our assumption. The 10¢-per-cup model is published.</p>
+</div>
+<div class="row" style="flex:1;gap:28px">
+<div class="col" style="flex:1;gap:18px"><p class="mono a f" style="--i:3;color:#3D6B4F">Would praise</p><div class="card praise a l" style="--i:4;gap:10px;padding:24px 28px"><p style="font-size:28px;line-height:1.35;color:#241A14">More cups sold means more 10¢ contributions to farmers.</p></div><div class="card praise a l" style="--i:6;gap:10px;padding:24px 28px"><p style="font-size:28px;line-height:1.35;color:#241A14">Steadier, more predictable orders for a daily roast.</p></div></div>
+<div class="col" style="flex:1;gap:18px"><p class="mono a f" style="--i:3;color:#B23F17">Worries about</p><div class="card worry a r" style="--i:5;gap:10px;padding:24px 28px"><p style="font-size:28px;line-height:1.35;color:#241A14">Erratic orders cause waste or shortfall in a roast done each morning.</p></div><div class="card worry a r" style="--i:7;gap:10px;padding:24px 28px"><p style="font-size:28px;line-height:1.35;color:#241A14">If volume falls, the farmer contribution quietly shrinks.</p></div></div>
+</div></div>
+<p class="source">Praise and worries are our analysis of this seat, built on the facts in our report.</p>
+<aside>SPEAKER: Krisha
+TIMING: 13:35 to 14:15 (40 seconds)
+CLICKS: None. Praise slides in from the left, worries from the right.
+SAY: And seat five, the people behind the cup. The local roaster roasts every morning, so they’d want steadier daily volumes, that’s our assumption. The growers get ten cents from every cup, that part is published, so they want volume to hold up. They’d praise more cups and more predictable orders. They’d worry about erratic orders causing waste, and about volume quietly falling, which shrinks what goes back to the farmers.</aside>
+</section></template>
+<template data-id="seatmap"><section id="seatmap" data-transition="magic">
+<p class="stamp">09:40 AM · <b>UNFREEZE</b> · WHAT THE SEATS TELL US</p>
+<div class="rail"><div class="seg u"></div><div class="seg c dim"></div><div class="seg r dim"></div></div>
+<div class="mk" style="left:1448px"></div>
+<h2 class="a" style="--i:0">Every worry gets an answer in the plan</h2>
+<div class="body" style="gap:14px;margin-top:28px"><div class="a f" style="--i:1;display:flex;padding:0 24px"><p class="mono" style="width:340px;color:#6B5A4C">Seat</p><p class="mono" style="width:260px;color:#6B5A4C">We know it from</p><p class="mono" style="width:380px;color:#6B5A4C">Biggest worry</p><p class="mono" style="flex:1;color:#6B5A4C">Our plan answers with</p></div><div class="a l" style="--i:2;display:flex;align-items:center;padding:16px 24px;border-radius:16px;background:#F8E4D8;border:2px solid #B23F17"><p style="width:340px;font-size:30px;font-weight:800">Owner</p><div style="width:260px"><p class="lbl as">Assumption</p></div><p style="width:380px;font-size:28px">Fees and lock-in</p><p style="flex:1;font-size:28px;color:#3D6B4F;font-weight:600">Written quote first, plus a stop rule</p></div><div class="a l" style="--i:3;display:flex;align-items:center;padding:16px 24px;border-radius:16px;background:#F8E4D8;border:2px solid #B23F17"><p style="width:340px;font-size:30px;font-weight:800">Lead barista</p><div style="width:260px"><p class="lbl as">Assumption</p></div><p style="width:380px;font-size:28px">A second job</p><p style="flex:1;font-size:28px;color:#3D6B4F;font-weight:600">Cap, pause switch, they design it</p></div><div class="a l" style="--i:4;display:flex;align-items:center;padding:16px 24px;border-radius:16px;background:#FFFAF2;border:2px solid #E4D5C0"><p style="width:340px;font-size:30px;font-weight:800">Student regular</p><div style="width:260px"><p class="lbl ev">Evidence</p></div><p style="width:380px;font-size:28px">Fee, still waiting</p><p style="flex:1;font-size:28px;color:#3D6B4F;font-weight:600">Preloaded balance, or Square’s no-fee path</p></div><div class="a l" style="--i:5;display:flex;align-items:center;padding:16px 24px;border-radius:16px;background:#FFFAF2;border:2px solid #E4D5C0"><p style="width:340px;font-size:30px;font-weight:800">Walk-in regular</p><div style="width:260px"><p class="lbl ev">Evidence</p></div><p style="width:380px;font-size:28px">Being skipped</p><p style="flex:1;font-size:28px;color:#3D6B4F;font-weight:600">Counter-first rule, name at pickup</p></div><div class="a l" style="--i:6;display:flex;align-items:center;padding:16px 24px;border-radius:16px;background:#FFFAF2;border:2px solid #E4D5C0"><p style="width:340px;font-size:30px;font-weight:800">Roaster & growers</p><div style="width:260px"><p class="lbl il">Mixed</p></div><p style="width:380px;font-size:28px">Erratic volume</p><p style="flex:1;font-size:28px;color:#3D6B4F;font-weight:600">Daily volumes counted in the baseline</p></div></div>
+<div class="callout fragment" style="margin-top:28px"><div class="chip "><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3L2 20.5h20z"/><path d="M12 9.5v5"/><path d="M12 17.6v.1"/></svg></div><p class="tk">The two seats with the most at stake, the owner and the baristas, are the two we have <b>not confirmed</b>. Interviews come before any purchase.</p></div>
+<aside>SPEAKER: Krisha
+TIMING: 14:15 to 15:00 (45 seconds)
+CLICKS: One click shows the warning at the bottom.
+SAY: So here are all five seats side by side. For each one: how we know their need, their biggest worry, and what in our plan answers it. The owner’s worry about fees gets a written quote first and a stop rule. The barista’s worry gets the cap and the pause switch. The student gets the preloaded balance, or Square, which has no customer fee. The walk-in gets the counter-first rule. [Click] And the honest takeaway: the two seats with the most at stake, the owner and the baristas, are exactly the two we haven’t confirmed. So in a real project, interviews come before anyone buys anything. That’s the end of unfreezing. Siddi, over to you for choosing a tool.</aside>
+</section></template>
+<template data-id="gates"><section id="gates" class="change" data-transition="magic">
+<p class="stamp">10:00 AM · <b>CHANGE</b> · FIVE GATES</p>
+<div class="rail"><div class="seg u dim"></div><div class="seg c"></div><div class="seg r dim"></div></div>
+<div class="mk" style="left:1465px"></div>
+<h2 class="a" style="--i:0">Four platforms walk through five gates</h2>
+<p class="lede a" style="--i:1">A gate is pass or fail, not a preference. Fail one and you are out, however cheap you are.</p>
+<div style="position:relative;width:1664px;height:640px;margin-top:28px"><div style="position:absolute;left:0;top:120px;width:1664px;height:4px;background:#C9D8C6"></div><p style="position:absolute;left:0;top:74px;width:560px;font-size:26px;font-weight:600"><span style="font-family:'IBM Plex Mono',monospace;color:#3D6B4F">01</span>  No monthly subscription</p><div style="position:absolute;left:0;top:220px;width:1664px;height:4px;background:#C9D8C6"></div><p style="position:absolute;left:0;top:174px;width:560px;font-size:26px;font-weight:600"><span style="font-family:'IBM Plex Mono',monospace;color:#3D6B4F">02</span>  No multi-year contract</p><div style="position:absolute;left:0;top:320px;width:1664px;height:4px;background:#C9D8C6"></div><p style="position:absolute;left:0;top:274px;width:560px;font-size:26px;font-weight:600"><span style="font-family:'IBM Plex Mono',monospace;color:#3D6B4F">03</span>  A simple mobile ordering path</p><div style="position:absolute;left:0;top:420px;width:1664px;height:4px;background:#C9D8C6"></div><p style="position:absolute;left:0;top:374px;width:560px;font-size:26px;font-weight:600"><span style="font-family:'IBM Plex Mono',monospace;color:#3D6B4F">04</span>  Owner can set it up with vendor support</p><div style="position:absolute;left:0;top:520px;width:1664px;height:4px;background:#C9D8C6"></div><p style="position:absolute;left:0;top:474px;width:560px;font-size:26px;font-weight:600"><span style="font-family:'IBM Plex Mono',monospace;color:#3D6B4F">05</span>  Walk-in experience undisturbed</p><div style="position:absolute;left:620px;top:0;width:220px;height:64px;transform:translateY(546px);animation:tok0 2.6s cubic-bezier(.3,.6,.3,1) both .3s"><div style="width:220px;height:64px;border-radius:32px;background:#3D6B4F;display:flex;align-items:center;justify-content:center"><p style="font-size:30px;font-weight:800;color:#FFFAF2">JOE</p></div></div><div style="position:absolute;left:890px;top:0;width:220px;height:64px;transform:translateY(546px);animation:tok1 2.6s cubic-bezier(.3,.6,.3,1) both .3s"><div style="width:220px;height:64px;border-radius:32px;background:#3D6B4F;display:flex;align-items:center;justify-content:center"><p style="font-size:30px;font-weight:800;color:#FFFAF2">Square</p></div></div><div style="position:absolute;left:1160px;top:0;width:220px;height:64px;transform:translateY(136px);animation:tok2 2.6s cubic-bezier(.3,.6,.3,1) both .3s"><div class="cut" style="--cut:2.9s;width:220px;height:64px;border-radius:32px;background:#B23F17;display:flex;align-items:center;justify-content:center"><p style="font-size:30px;font-weight:800;color:#FFFAF2">Toast</p></div></div><p class="a f" style="--i:30;position:absolute;left:1150px;top:238px;width:250px;font-size:24px;line-height:1.3;color:#B23F17;font-weight:600">2 to 3 year contract, plus an exit fee</p><div style="position:absolute;left:1430px;top:0;width:220px;height:64px;transform:translateY(136px);animation:tok3 2.6s cubic-bezier(.3,.6,.3,1) both .3s"><div class="cut" style="--cut:2.9s;width:220px;height:64px;border-radius:32px;background:#B23F17;display:flex;align-items:center;justify-content:center"><p style="font-size:30px;font-weight:800;color:#FFFAF2">Clover</p></div></div><p class="a f" style="--i:30;position:absolute;left:1420px;top:238px;width:250px;font-size:24px;line-height:1.3;color:#B23F17;font-weight:600">Agreements commonly run 36 months</p></div>
+<aside>SPEAKER: Siddi
+TIMING: 15:00 to 16:00 (60 seconds)
+CLICKS: None. The four platforms drop through the gates by themselves. Toast and Clover stop and grey out at gate two.
+SAY: Thanks Krisha. Now we change something, starting with the tool. We looked at four real platforms: JOE, which is built for independent coffee shops, Square, Toast and Clover. Before scoring anything, we set five gates. A gate is pass or fail. No monthly subscription, no multi-year contract, a simple mobile ordering path, something the owner can set up with vendor support, and nothing that disturbs walk-in customers. Watch them go through. Toast stops at the contract gate, two to three years with an exit fee. Clover stops there too, agreements commonly run thirty-six months. That leaves JOE and Square.</aside>
+</section></template>
+<template data-id="prices"><section id="prices" class="change foot" data-transition="magic">
+<p class="stamp">10:15 AM · <b>CHANGE</b> · THE PRICE BOARD</p>
+<div class="rail"><div class="seg u dim"></div><div class="seg c"></div><div class="seg r dim"></div></div>
+<div class="mk" style="left:1482px"></div>
+<h2 class="a" style="--i:0">What each platform publishes</h2>
+<div class="body" style="gap:14px"><div class="a f" style="--i:1;display:flex;gap:20px;padding:0 24px"><p class="mono" style="width:260px;flex:none;color:#6B5A4C">Platform</p><p class="mono" style="width:360px;flex:none;color:#6B5A4C">Monthly software</p><p class="mono" style="width:300px;flex:none;color:#6B5A4C">In person</p><p class="mono" style="width:420px;flex:none;color:#6B5A4C">Mobile or online</p><p class="mono" style="flex:1;color:#6B5A4C">Contract / setup</p></div><div class="a l" style="--i:2"><div style="display:flex;gap:20px;align-items:center;padding:20px 24px;border-radius:16px;background:#FFFAF2;border:2px solid #3D6B4F"><p style="width:260px;flex:none;font-size:30px;font-weight:800">JOE</p><p style="width:360px;flex:none;font-size:26px;line-height:1.3">$0</p><p style="width:300px;flex:none;font-size:26px;line-height:1.3">2.6% + 10¢</p><p style="width:420px;flex:none;font-size:26px;line-height:1.3">2.6% + 30¢, and the customer may pay a 10% fee</p><p style="flex:1;font-size:26px;line-height:1.3">No contract published; $500 one-time onboarding</p></div></div><div class="a l" style="--i:3"><div style="display:flex;gap:20px;align-items:center;padding:20px 24px;border-radius:16px;background:#FFFAF2;border:2px solid #3D6B4F"><p style="width:260px;flex:none;font-size:30px;font-weight:800">Square (free tier)</p><p style="width:360px;flex:none;font-size:26px;line-height:1.3">$0</p><p style="width:300px;flex:none;font-size:26px;line-height:1.3">2.6% + 10¢</p><p style="width:420px;flex:none;font-size:26px;line-height:1.3">2.9% + 30¢</p><p style="flex:1;font-size:26px;line-height:1.3">None</p></div></div><div class="a l" style="--i:4"><div class="cut" style="--cut:2.6s"><div style="display:flex;gap:20px;align-items:center;padding:20px 24px;border-radius:16px;background:#FFFAF2;border:2px solid #E4D5C0"><p style="width:260px;flex:none;font-size:30px;font-weight:800">Toast</p><p style="width:360px;flex:none;font-size:26px;line-height:1.3">$0 starter, $69 for the lower rate</p><p style="width:300px;flex:none;font-size:26px;line-height:1.3">3.09% + 15¢ starter; 2.49% + 15¢ paid</p><p style="width:420px;flex:none;font-size:26px;line-height:1.3">Separate monthly add-on</p><p style="flex:1;font-size:26px;line-height:1.3">Commonly 2 to 3 years</p></div></div></div><div class="a l" style="--i:5"><div class="cut" style="--cut:2.8s"><div style="display:flex;gap:20px;align-items:center;padding:20px 24px;border-radius:16px;background:#FFFAF2;border:2px solid #E4D5C0"><p style="width:260px;flex:none;font-size:30px;font-weight:800">Clover</p><p style="width:360px;flex:none;font-size:26px;line-height:1.3">$14.95 starter, higher tiers</p><p style="width:300px;flex:none;font-size:26px;line-height:1.3">2.3% + 10¢ direct, varies</p><p style="width:420px;flex:none;font-size:26px;line-height:1.3">Third-party app required</p><p style="flex:1;font-size:26px;line-height:1.3">Commonly 36 months</p></div></div></div></div>
+<p class="lbl ev a f" style="--i:6;margin-top:24px">Public evidence · published pricing, December 2026</p>
+<p class="source">JOE Coffee (2026); Square, Toast and Clover from RestaurantLaunchpad (2026). Written quotes and reseller pricing may differ.</p>
+<aside>SPEAKER: Siddi
+TIMING: 16:00 to 16:45 (45 seconds)
+CLICKS: None. Rows slide in; the two cut platforms fade to grey.
+SAY: Here’s the price board, all published numbers. JOE and Square both charge nothing monthly and the same in person, two point six percent plus ten cents. Online, JOE is two point six plus thirty cents, Square two point nine plus thirty. But notice two things on JOE’s row: the customer may pay a ten percent fee, and there’s a five hundred dollar onboarding fee. Toast and Clover, greyed out, are the ones that failed the gates. These are published prices; a real quote could differ, which is why our plan asks for one in writing.</aside>
+</section></template>
+<template data-id="score"><section id="score" class="change" data-transition="magic">
+<p class="stamp">10:30 AM · <b>CHANGE</b> · THE SCORECARD</p>
+<div class="rail"><div class="seg u dim"></div><div class="seg c"></div><div class="seg r dim"></div></div>
+<div class="mk" style="left:1499px"></div>
+<h2 class="a" style="--i:0">JOE wins by five points out of a thousand</h2>
+<p class="lede a" style="--i:1">Score each option 1 to 5 on each need, multiply by how much the owner cares (the weight), then add.</p>
+<div class="body" style="gap:28px"><div class="a l" style="--i:2;display:flex;align-items:center;gap:28px"><p style="width:220px;font-size:32px;font-weight:800">JOE</p><svg aria-label="JOE weighted score 375 built criterion by criterion" viewBox="0 0 1130 64" width="1130" height="64" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="1130" height="64" rx="10" fill="#E2EADF"/><rect x="0" y="0" width="225" height="64" fill="#5A3A24"><animate attributeName="width" values="0;0;225" keyTimes="0;0.08;0.20" dur="4s" begin="0s"/></rect><rect x="225" y="0" width="240" height="64" fill="#8A6A4F"><animate attributeName="width" values="0;0;240" keyTimes="0;0.20;0.32" dur="4s" begin="0s"/></rect><rect x="465" y="0" width="225" height="64" fill="#3D6B4F"><animate attributeName="width" values="0;0;225" keyTimes="0;0.32;0.44" dur="4s" begin="0s"/></rect><rect x="690" y="0" width="135" height="64" fill="#B9A48C"><animate attributeName="width" values="0;0;135" keyTimes="0;0.44;0.56" dur="4s" begin="0s"/></rect><rect x="825" y="0" width="150" height="64" fill="#6E9A7C"><animate attributeName="width" values="0;0;150" keyTimes="0;0.56;0.68" dur="4s" begin="0s"/></rect><rect x="975" y="0" width="90" height="64" fill="#A9C4A8"><animate attributeName="width" values="0;0;90" keyTimes="0;0.68;0.80" dur="4s" begin="0s"/></rect><rect x="1065" y="0" width="60" height="64" fill="#D9982E"><animate attributeName="width" values="0;0;60" keyTimes="0;0.80;0.92" dur="4s" begin="0s"/></rect></svg><p class="big n" style="font-size:64px;width:140px;animation-delay:2.4s">375</p></div><div class="a l" style="--i:3;display:flex;align-items:center;gap:28px"><p style="width:220px;font-size:32px;font-weight:800">Square</p><svg aria-label="Square weighted score 370 built criterion by criterion" viewBox="0 0 1130 64" width="1130" height="64" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="1130" height="64" rx="10" fill="#E2EADF"/><rect x="0" y="0" width="300" height="64" fill="#5A3A24"><animate attributeName="width" values="0;0;300" keyTimes="0;0.08;0.20" dur="4s" begin="0s"/></rect><rect x="300" y="0" width="300" height="64" fill="#8A6A4F"><animate attributeName="width" values="0;0;300" keyTimes="0;0.20;0.32" dur="4s" begin="0s"/></rect><rect x="600" y="0" width="135" height="64" fill="#3D6B4F"><animate attributeName="width" values="0;0;135" keyTimes="0;0.32;0.44" dur="4s" begin="0s"/></rect><rect x="735" y="0" width="180" height="64" fill="#B9A48C"><animate attributeName="width" values="0;0;180" keyTimes="0;0.44;0.56" dur="4s" begin="0s"/></rect><rect x="915" y="0" width="60" height="64" fill="#6E9A7C"><animate attributeName="width" values="0;0;60" keyTimes="0;0.56;0.68" dur="4s" begin="0s"/></rect><rect x="975" y="0" width="60" height="64" fill="#A9C4A8"><animate attributeName="width" values="0;0;60" keyTimes="0;0.68;0.80" dur="4s" begin="0s"/></rect><rect x="1035" y="0" width="75" height="64" fill="#D9982E"><animate attributeName="width" values="0;0;75" keyTimes="0;0.80;0.92" dur="4s" begin="0s"/></rect></svg><p class="big n" style="font-size:64px;width:140px;animation-delay:2.4s">370</p></div><div class="a l" style="--i:4;display:flex;align-items:center;gap:28px"><p style="width:220px;font-size:32px;font-weight:800">Do nothing</p><svg aria-label="Do nothing weighted score 370 built criterion by criterion" viewBox="0 0 1130 64" width="1130" height="64" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="1130" height="64" rx="10" fill="#E2EADF"/><rect x="0" y="0" width="375" height="64" fill="#5A3A24"><animate attributeName="width" values="0;0;375" keyTimes="0;0.08;0.20" dur="4s" begin="0s"/></rect><rect x="375" y="0" width="300" height="64" fill="#8A6A4F"><animate attributeName="width" values="0;0;300" keyTimes="0;0.20;0.32" dur="4s" begin="0s"/></rect><rect x="675" y="0" width="135" height="64" fill="#3D6B4F"><animate attributeName="width" values="0;0;135" keyTimes="0;0.32;0.44" dur="4s" begin="0s"/></rect><rect x="810" y="0" width="225" height="64" fill="#B9A48C"><animate attributeName="width" values="0;0;225" keyTimes="0;0.44;0.56" dur="4s" begin="0s"/></rect><rect x="1035" y="0" width="30" height="64" fill="#6E9A7C"><animate attributeName="width" values="0;0;30" keyTimes="0;0.56;0.68" dur="4s" begin="0s"/></rect><rect x="1065" y="0" width="30" height="64" fill="#A9C4A8"><animate attributeName="width" values="0;0;30" keyTimes="0;0.68;0.80" dur="4s" begin="0s"/></rect><rect x="1095" y="0" width="15" height="64" fill="#D9982E"><animate attributeName="width" values="0;0;15" keyTimes="0;0.80;0.92" dur="4s" begin="0s"/></rect></svg><p class="big n" style="font-size:64px;width:140px;animation-delay:2.4s">370</p></div>
+<div class="a f" style="--i:6;display:grid;grid-template-columns:repeat(4,auto);gap:14px 36px;justify-content:start"><div style="display:flex;align-items:center;gap:12px"><div style="width:28px;height:28px;border-radius:6px;background:#5A3A24;flex:none"></div><p class="small" style="color:#241A14">Total cost of ownership <b>×25</b></p></div><div style="display:flex;align-items:center;gap:12px"><div style="width:28px;height:28px;border-radius:6px;background:#8A6A4F;flex:none"></div><p class="small" style="color:#241A14">Reversibility, no lock-in <b>×20</b></p></div><div style="display:flex;align-items:center;gap:12px"><div style="width:28px;height:28px;border-radius:6px;background:#3D6B4F;flex:none"></div><p class="small" style="color:#241A14">Fit to coffee workflow <b>×15</b></p></div><div style="display:flex;align-items:center;gap:12px"><div style="width:28px;height:28px;border-radius:6px;background:#B9A48C;flex:none"></div><p class="small" style="color:#241A14">Ease of setup for one owner <b>×15</b></p></div><div style="display:flex;align-items:center;gap:12px"><div style="width:28px;height:28px;border-radius:6px;background:#6E9A7C;flex:none"></div><p class="small" style="color:#241A14">Customer discovery and reach <b>×10</b></p></div><div style="display:flex;align-items:center;gap:12px"><div style="width:28px;height:28px;border-radius:6px;background:#A9C4A8;flex:none"></div><p class="small" style="color:#241A14">Rewards economics <b>×10</b></p></div><div style="display:flex;align-items:center;gap:12px"><div style="width:28px;height:28px;border-radius:6px;background:#D9982E;flex:none"></div><p class="small" style="color:#241A14">Reporting for later forecasting <b>×5</b></p></div></div>
+</div>
+<div class="callout fragment" style="margin-top:24px"><div class="chip "><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21.5h4"/><path d="M12 2.5a6.5 6.5 0 0 0-4 11.6c.7.6 1 1.4 1 2.4V17h6v-.5c0-1 .4-1.8 1-2.4a6.5 6.5 0 0 0-4-11.6z"/></svg></div><p class="tk">Doing nothing <b>ties with Square</b>. It wins on cost and lock-in, which is why those two alone cannot decide this. <i>(Our analysis.)</i></p></div>
+<aside>SPEAKER: Siddi
+TIMING: 16:45 to 17:45 (60 seconds)
+CLICKS: None for the bars: they build one colour at a time. One click shows the takeaway.
+SAY: Then we scored the two survivors against doing nothing at all. The method is simple: score each option one to five on each need, multiply by how much the owner cares, that’s the weight, and add it up. Watch the bars build one colour at a time. The brown ones are cost, lock-in and setup, and look, doing nothing grows fastest there, because it costs nothing. The green ones are workflow fit and reaching customers, and that’s where JOE pulls ahead. Final: JOE three seventy-five, Square three seventy, doing nothing three seventy. [Click] So doing nothing ties with Square. These are our team’s scores from published information, and we scored JOE conservatively.</aside>
+</section></template>
+<template data-id="twocents"><section id="twocents" class="change foot" data-transition="magic">
+<p class="stamp">10:45 AM · <b>CHANGE</b> · THE TWO-CENT ILLUSION</p>
+<div class="rail"><div class="seg u dim"></div><div class="seg c"></div><div class="seg r dim"></div></div>
+<div class="mk" style="left:1516px"></div>
+<h2 class="a" style="--i:0">On a $6.50 order, the rates are two cents apart</h2>
+<div class="body"><div class="row" style="gap:56px;align-items:center">
+<div class="col" style="width:800px;gap:8px">
+<div style="display:flex;justify-content:space-between;padding:0 40px"><div class="a p" style="--i:1"><p class="big" style="font-size:88px;color:#3D6B4F">$0.49</p><p class="small">Square online · 2.9% + 30¢</p></div><div class="a p" style="--i:2;text-align:right"><p class="big" style="font-size:88px;color:#B23F17">$0.47</p><p class="small">JOE online · 2.6% + 30¢</p></div></div>
+<div class="a f" style="--i:3"><svg aria-label="A balance: the two processing rates weigh almost the same, then hidden costs tip it" viewBox="0 0 800 480" width="800" height="480" xmlns="http://www.w3.org/2000/svg"><path d="M400 140 L360 440 L440 440 Z" fill="#5A3A24"/><rect x="300" y="430" width="200" height="22" rx="11" fill="#5A3A24"/><g transform="rotate(8 400 140)"><animateTransform attributeName="transform" type="rotate" values="0 400 140;0 400 140;8 400 140" keyTimes="0;.5;1" dur="3.4s" begin="0s"/><rect x="80" y="130" width="640" height="20" rx="10" fill="#241A14"/><path d="M120 150 L80 270 L240 270 L200 150" fill="none" stroke="#241A14" stroke-width="4"/><rect x="70" y="268" width="180" height="16" rx="8" fill="#3D6B4F"/><path d="M600 150 L560 270 L720 270 L680 150" fill="none" stroke="#241A14" stroke-width="4"/><rect x="550" y="268" width="180" height="16" rx="8" fill="#B23F17"/><g><rect x="575" y="222" width="56" height="46" rx="6" fill="#D9982E"/><rect x="640" y="212" width="70" height="56" rx="6" fill="#B23F17"/><rect x="600" y="172" width="80" height="40" rx="6" fill="#5A3A24"/><animate attributeName="opacity" values="0;0;1" keyTimes="0;.4;.55" dur="3.4s" begin="0s"/></g><circle cx="160" cy="236" r="30" fill="#8FBF9F"/><circle cx="640" cy="236" r="0" fill="#E9D3B0"/></g><circle cx="400" cy="140" r="16" fill="#D9982E"/></svg></div>
+</div>
+<div class="col" style="flex:1;gap:4px"><p class="mono a f" style="--i:12;color:#B23F17">What the rate leaves out (JOE)</p><div class="a r" style="--i:14;display:flex;gap:16px;align-items:flex-start;border-bottom:2px dotted #C9D8C6;padding:12px 0"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:36px;height:36px;color:#B23F17;flex:none"><path d="M12 3L2 20.5h20z"/><path d="M12 9.5v5"/><path d="M12 17.6v.1"/></svg><p style="font-size:27px;line-height:1.3">$500 one-time onboarding fee</p></div><div class="a r" style="--i:16;display:flex;gap:16px;align-items:flex-start;border-bottom:2px dotted #C9D8C6;padding:12px 0"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:36px;height:36px;color:#B23F17;flex:none"><path d="M12 3L2 20.5h20z"/><path d="M12 9.5v5"/><path d="M12 17.6v.1"/></svg><p style="font-size:27px;line-height:1.3">5% on sales JOE helps bring in, with eligible sales not yet defined</p></div><div class="a r" style="--i:18;display:flex;gap:16px;align-items:flex-start;border-bottom:2px dotted #C9D8C6;padding:12px 0"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:36px;height:36px;color:#B23F17;flex:none"><path d="M12 3L2 20.5h20z"/><path d="M12 9.5v5"/><path d="M12 17.6v.1"/></svg><p style="font-size:27px;line-height:1.3">A 10% fee for customers paying ahead by card</p></div><div class="a r" style="--i:20;display:flex;gap:16px;align-items:flex-start;border-bottom:2px dotted #C9D8C6;padding:12px 0"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:36px;height:36px;color:#B23F17;flex:none"><path d="M12 3L2 20.5h20z"/><path d="M12 9.5v5"/><path d="M12 17.6v.1"/></svg><p style="font-size:27px;line-height:1.3">Hardware free only for qualifying shops: we plan $0 to $300</p></div><div class="a r" style="--i:22;display:flex;gap:16px;align-items:flex-start;border-bottom:2px dotted #C9D8C6;padding:12px 0"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:36px;height:36px;color:#B23F17;flex:none"><path d="M12 3L2 20.5h20z"/><path d="M12 9.5v5"/><path d="M12 17.6v.1"/></svg><p style="font-size:27px;line-height:1.3">Mobile-only ordering, without JOE’s register, in select markets only</p></div><p class="lbl ev a f" style="--i:24;margin-top:16px">Public evidence</p></div>
+</div></div>
+<div class="callout fragment" style="margin-top:20px"><div class="chip "><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3L20 3"/><path d="M16 7l3 3"/><path d="M14 9l2 2"/></svg></div><p class="tk">Compare rates alone and you walk straight past a $500 fee. The decision is total cost and setup, not the rate.</p></div>
+<p class="source">JOE Coffee (2026); JOE Coffee Support (2026), Transaction overview and platform costs. Rates per Table 3 of our report.</p>
+<aside>SPEAKER: Siddi
+TIMING: 17:45 to 18:45 (60 seconds)
+CLICKS: None for the balance: it starts level and tips by itself. One click shows the takeaway.
+SAY: Here’s a trap we almost fell into. On a six fifty online order, JOE’s processing comes to about forty-seven cents, Square’s about forty-nine. Two cents apart. The balance looks level, right? Now add what that rate leaves out. JOE’s five hundred dollar onboarding fee. A five percent charge on sales JOE helps bring in, and nobody has told us yet which sales count. The ten percent fee the customer pays. Hardware that’s only free for qualifying shops, so we budget up to three hundred. And the big one: mobile ordering without replacing the register only works in select markets. [Click] So the decision is total cost and setup, not the rate.</aside>
+</section></template>
+<template data-id="decision"><section id="decision" class="change" data-transition="magic">
+<p class="stamp">11:00 AM · <b>CHANGE</b> · OUR RECOMMENDATION</p>
+<div class="rail"><div class="seg u dim"></div><div class="seg c"></div><div class="seg r dim"></div></div>
+<div class="mk" style="left:1533px"></div>
+<h2 class="a" style="--i:0">JOE, conditionally. Square if the conditions fail.</h2>
+<div style="position:relative;width:1664px;height:720px;margin-top:36px">
+<div class="a f" style="--i:1;position:absolute;left:0;top:0;width:1664px;height:720px"><svg aria-label="Decision path with a dot travelling the yes branch" viewBox="0 0 1664 720" width="1664" height="720" xmlns="http://www.w3.org/2000/svg"><path d="M420 236 L520 100" stroke="#B9A48C" stroke-width="5" fill="none"/><path d="M1040 100 L1180 100" stroke="#B9A48C" stroke-width="5" fill="none"/><path d="M780 170 L780 330" stroke="#3D6B4F" stroke-width="6" fill="none"/><path d="M1040 390 L1180 390" stroke="#B9A48C" stroke-width="5" fill="none"/><path d="M780 450 L780 620 L1180 620" stroke="#3D6B4F" stroke-width="6" fill="none"/><circle cx="420" cy="236" r="16" fill="#D9982E"><animateMotion path="M0 0 L100 -136 L360 -136 L360 154 L360 384 L760 384" dur="4.5s" begin="0s" repeatCount="indefinite"/></circle></svg></div>
+<div class="a p" style="--i:2;position:absolute;left:0px;top:180px;width:420px;box-sizing:border-box;padding:24px 28px;border-radius:18px;background:#241A14;border:2px solid #241A14"><p style="font-size:30px;font-weight:700;line-height:1.25;color:#FFFAF2">Phase 1 asks JOE, in writing</p></div><div class="a p" style="--i:4;position:absolute;left:520px;top:40px;width:520px;box-sizing:border-box;padding:24px 28px;border-radius:18px;background:#FFFAF2;border:2px solid #C9D8C6"><p style="font-size:30px;font-weight:700;line-height:1.25;color:#241A14">Mobile ordering in Boston, without replacing the register?</p></div><div class="a p" style="--i:6;position:absolute;left:520px;top:330px;width:520px;box-sizing:border-box;padding:24px 28px;border-radius:18px;background:#FFFAF2;border:2px solid #C9D8C6"><p style="font-size:30px;font-weight:700;line-height:1.25;color:#241A14">Owner accepts the full written cost?</p></div><div class="a p" style="--i:8;position:absolute;left:1180px;top:40px;width:484px;box-sizing:border-box;padding:24px 28px;border-radius:18px;background:#E2EADF;border:2px solid #C9D8C6"><p style="font-size:30px;font-weight:700;line-height:1.25;color:#3D6B4F">No: pilot with Square Online</p></div><div class="a p" style="--i:10;position:absolute;left:1180px;top:330px;width:484px;box-sizing:border-box;padding:24px 28px;border-radius:18px;background:#E2EADF;border:2px solid #C9D8C6"><p style="font-size:30px;font-weight:700;line-height:1.25;color:#3D6B4F">No: pilot with Square Online</p></div><div class="a p" style="--i:12;position:absolute;left:1180px;top:560px;width:484px;box-sizing:border-box;padding:24px 28px;border-radius:18px;background:#3D6B4F;border:2px solid #C9D8C6"><p style="font-size:30px;font-weight:700;line-height:1.25;color:#FFFAF2">Yes to both: pilot with JOE</p></div>
+<p class="mono a f" style="--i:3;position:absolute;left:800px;top:236px;width:200px;color:#3D6B4F">Yes</p>
+<p class="mono a f" style="--i:5;position:absolute;left:800px;top:520px;width:200px;color:#3D6B4F">Yes</p>
+<p class="lbl an a f" style="--i:8;position:absolute;left:0;top:420px">Our recommendation</p>
+<p class="small a f" style="--i:9;position:absolute;left:0;top:490px;width:440px">Later switch to Square too, if adoption stays below 4% at week 6.</p>
+</div>
+<aside>SPEAKER: Siddi
+TIMING: 18:45 to 19:35 (50 seconds)
+CLICKS: None. The gold dot travels the ‘yes’ path by itself.
+SAY: So here’s our recommendation, and it’s conditional on purpose. In phase one, the owner asks JOE two questions in writing. First: can we do mobile ordering here in Boston without replacing the register? If no, we pilot with Square Online. If yes, second: does the owner accept the full written cost, the onboarding, the five percent, the hardware? If no, Square. Only if both answers are yes do we pilot with JOE. And even then, if adoption is under four percent by week six, we switch to Square. Square is not a consolation prize, it’s the fallback we planned from the start.</aside>
+</section></template>
+<template data-id="notyet"><section id="notyet" class="change foot" data-transition="magic">
+<p class="stamp">11:10 AM · <b>CHANGE</b> · WHAT WE ARE NOT DOING YET</p>
+<div class="rail"><div class="seg u dim"></div><div class="seg c"></div><div class="seg r dim"></div></div>
+<div class="mk" style="left:1550px"></div>
+<h2 class="a" style="--i:0">No AI forecasting yet: tools get bought, habits do not change</h2>
+<div class="body"><div class="row" style="gap:80px;align-items:center">
+<div class="a f" style="--i:1"><svg aria-label="100 dots: about 75 use AI in some form, about 14 have it in core operations" viewBox="0 0 600 600" width="600" height="600" xmlns="http://www.w3.org/2000/svg"><circle cx="30" cy="30" r="22" fill="#E4D5C0"/><circle cx="88" cy="30" r="22" fill="#E4D5C0"/><circle cx="146" cy="30" r="22" fill="#E4D5C0"/><circle cx="204" cy="30" r="22" fill="#E4D5C0"/><circle cx="262" cy="30" r="22" fill="#E4D5C0"/><circle cx="320" cy="30" r="22" fill="#E4D5C0"/><circle cx="378" cy="30" r="22" fill="#E4D5C0"/><circle cx="436" cy="30" r="22" fill="#E4D5C0"/><circle cx="494" cy="30" r="22" fill="#E4D5C0"/><circle cx="552" cy="30" r="22" fill="#E4D5C0"/><circle cx="30" cy="88" r="22" fill="#E4D5C0"/><circle cx="88" cy="88" r="22" fill="#E4D5C0"/><circle cx="146" cy="88" r="22" fill="#E4D5C0"/><circle cx="204" cy="88" r="22" fill="#E4D5C0"/><circle cx="262" cy="88" r="22" fill="#E4D5C0"/><circle cx="320" cy="88" r="22" fill="#E4D5C0"/><circle cx="378" cy="88" r="22" fill="#E4D5C0"/><circle cx="436" cy="88" r="22" fill="#E4D5C0"/><circle cx="494" cy="88" r="22" fill="#E4D5C0"/><circle cx="552" cy="88" r="22" fill="#E4D5C0"/><circle cx="30" cy="146" r="22" fill="#E4D5C0"/><circle cx="88" cy="146" r="22" fill="#E4D5C0"/><circle cx="146" cy="146" r="22" fill="#E4D5C0"/><circle cx="204" cy="146" r="22" fill="#E4D5C0"/><circle cx="262" cy="146" r="22" fill="#E4D5C0"/><circle cx="320" cy="146" r="22" fill="#E4D5C0"/><circle cx="378" cy="146" r="22" fill="#E4D5C0"/><circle cx="436" cy="146" r="22" fill="#E4D5C0"/><circle cx="494" cy="146" r="22" fill="#E4D5C0"/><circle cx="552" cy="146" r="22" fill="#E4D5C0"/><circle cx="30" cy="204" r="22" fill="#E4D5C0"/><circle cx="88" cy="204" r="22" fill="#E4D5C0"/><circle cx="146" cy="204" r="22" fill="#E4D5C0"/><circle cx="204" cy="204" r="22" fill="#E4D5C0"/><circle cx="262" cy="204" r="22" fill="#E4D5C0"/><circle cx="320" cy="204" r="22" fill="#E4D5C0"/><circle cx="378" cy="204" r="22" fill="#E4D5C0"/><circle cx="436" cy="204" r="22" fill="#E4D5C0"/><circle cx="494" cy="204" r="22" fill="#E4D5C0"/><circle cx="552" cy="204" r="22" fill="#E4D5C0"/><circle cx="30" cy="262" r="22" fill="#E4D5C0"/><circle cx="88" cy="262" r="22" fill="#E4D5C0"/><circle cx="146" cy="262" r="22" fill="#E4D5C0"/><circle cx="204" cy="262" r="22" fill="#E4D5C0"/><circle cx="262" cy="262" r="22" fill="#E4D5C0"/><circle cx="320" cy="262" r="22" fill="#E4D5C0"/><circle cx="378" cy="262" r="22" fill="#E4D5C0"/><circle cx="436" cy="262" r="22" fill="#E4D5C0"/><circle cx="494" cy="262" r="22" fill="#E4D5C0"/><circle cx="552" cy="262" r="22" fill="#E4D5C0"/><circle cx="30" cy="320" r="22" fill="#E4D5C0"/><circle cx="88" cy="320" r="22" fill="#E4D5C0"/><circle cx="146" cy="320" r="22" fill="#E4D5C0"/><circle cx="204" cy="320" r="22" fill="#E4D5C0"/><circle cx="262" cy="320" r="22" fill="#E4D5C0"/><circle cx="320" cy="320" r="22" fill="#E4D5C0"/><circle cx="378" cy="320" r="22" fill="#E4D5C0"/><circle cx="436" cy="320" r="22" fill="#E4D5C0"/><circle cx="494" cy="320" r="22" fill="#E4D5C0"/><circle cx="552" cy="320" r="22" fill="#E4D5C0"/><circle cx="30" cy="378" r="22" fill="#E4D5C0"/><circle cx="88" cy="378" r="22" fill="#E4D5C0"/><circle cx="146" cy="378" r="22" fill="#E4D5C0"/><circle cx="204" cy="378" r="22" fill="#E4D5C0"/><circle cx="262" cy="378" r="22" fill="#E4D5C0"/><circle cx="320" cy="378" r="22" fill="#E4D5C0"/><circle cx="378" cy="378" r="22" fill="#E4D5C0"/><circle cx="436" cy="378" r="22" fill="#E4D5C0"/><circle cx="494" cy="378" r="22" fill="#E4D5C0"/><circle cx="552" cy="378" r="22" fill="#E4D5C0"/><circle cx="30" cy="436" r="22" fill="#E4D5C0"/><circle cx="88" cy="436" r="22" fill="#E4D5C0"/><circle cx="146" cy="436" r="22" fill="#E4D5C0"/><circle cx="204" cy="436" r="22" fill="#E4D5C0"/><circle cx="262" cy="436" r="22" fill="#E4D5C0"/><circle cx="320" cy="436" r="22" fill="#E4D5C0"/><circle cx="378" cy="436" r="22" fill="#E4D5C0"/><circle cx="436" cy="436" r="22" fill="#E4D5C0"/><circle cx="494" cy="436" r="22" fill="#E4D5C0"/><circle cx="552" cy="436" r="22" fill="#E4D5C0"/><circle cx="30" cy="494" r="22" fill="#E4D5C0"/><circle cx="88" cy="494" r="22" fill="#E4D5C0"/><circle cx="146" cy="494" r="22" fill="#E4D5C0"/><circle cx="204" cy="494" r="22" fill="#E4D5C0"/><circle cx="262" cy="494" r="22" fill="#E4D5C0"/><circle cx="320" cy="494" r="22" fill="#E4D5C0"/><circle cx="378" cy="494" r="22" fill="#E4D5C0"/><circle cx="436" cy="494" r="22" fill="#E4D5C0"/><circle cx="494" cy="494" r="22" fill="#E4D5C0"/><circle cx="552" cy="494" r="22" fill="#E4D5C0"/><circle cx="30" cy="552" r="22" fill="#E4D5C0"/><circle cx="88" cy="552" r="22" fill="#E4D5C0"/><circle cx="146" cy="552" r="22" fill="#E4D5C0"/><circle cx="204" cy="552" r="22" fill="#E4D5C0"/><circle cx="262" cy="552" r="22" fill="#E4D5C0"/><circle cx="320" cy="552" r="22" fill="#E4D5C0"/><circle cx="378" cy="552" r="22" fill="#E4D5C0"/><circle cx="436" cy="552" r="22" fill="#E4D5C0"/><circle cx="494" cy="552" r="22" fill="#E4D5C0"/><circle cx="552" cy="552" r="22" fill="#E4D5C0"/><g><circle cx="30" cy="30" r="22" fill="#D9982E"/><circle cx="88" cy="30" r="22" fill="#D9982E"/><circle cx="146" cy="30" r="22" fill="#D9982E"/><circle cx="204" cy="30" r="22" fill="#D9982E"/><circle cx="262" cy="30" r="22" fill="#D9982E"/><circle cx="320" cy="30" r="22" fill="#D9982E"/><circle cx="378" cy="30" r="22" fill="#D9982E"/><circle cx="436" cy="30" r="22" fill="#D9982E"/><circle cx="494" cy="30" r="22" fill="#D9982E"/><circle cx="552" cy="30" r="22" fill="#D9982E"/><circle cx="30" cy="88" r="22" fill="#D9982E"/><circle cx="88" cy="88" r="22" fill="#D9982E"/><circle cx="146" cy="88" r="22" fill="#D9982E"/><circle cx="204" cy="88" r="22" fill="#D9982E"/><circle cx="262" cy="88" r="22" fill="#D9982E"/><circle cx="320" cy="88" r="22" fill="#D9982E"/><circle cx="378" cy="88" r="22" fill="#D9982E"/><circle cx="436" cy="88" r="22" fill="#D9982E"/><circle cx="494" cy="88" r="22" fill="#D9982E"/><circle cx="552" cy="88" r="22" fill="#D9982E"/><circle cx="30" cy="146" r="22" fill="#D9982E"/><circle cx="88" cy="146" r="22" fill="#D9982E"/><circle cx="146" cy="146" r="22" fill="#D9982E"/><circle cx="204" cy="146" r="22" fill="#D9982E"/><circle cx="262" cy="146" r="22" fill="#D9982E"/><circle cx="320" cy="146" r="22" fill="#D9982E"/><circle cx="378" cy="146" r="22" fill="#D9982E"/><circle cx="436" cy="146" r="22" fill="#D9982E"/><circle cx="494" cy="146" r="22" fill="#D9982E"/><circle cx="552" cy="146" r="22" fill="#D9982E"/><circle cx="30" cy="204" r="22" fill="#D9982E"/><circle cx="88" cy="204" r="22" fill="#D9982E"/><circle cx="146" cy="204" r="22" fill="#D9982E"/><circle cx="204" cy="204" r="22" fill="#D9982E"/><circle cx="262" cy="204" r="22" fill="#D9982E"/><circle cx="320" cy="204" r="22" fill="#D9982E"/><circle cx="378" cy="204" r="22" fill="#D9982E"/><circle cx="436" cy="204" r="22" fill="#D9982E"/><circle cx="494" cy="204" r="22" fill="#D9982E"/><circle cx="552" cy="204" r="22" fill="#D9982E"/><circle cx="30" cy="262" r="22" fill="#D9982E"/><circle cx="88" cy="262" r="22" fill="#D9982E"/><circle cx="146" cy="262" r="22" fill="#D9982E"/><circle cx="204" cy="262" r="22" fill="#D9982E"/><circle cx="262" cy="262" r="22" fill="#D9982E"/><circle cx="320" cy="262" r="22" fill="#D9982E"/><circle cx="378" cy="262" r="22" fill="#D9982E"/><circle cx="436" cy="262" r="22" fill="#D9982E"/><circle cx="494" cy="262" r="22" fill="#D9982E"/><circle cx="552" cy="262" r="22" fill="#D9982E"/><circle cx="30" cy="320" r="22" fill="#D9982E"/><circle cx="88" cy="320" r="22" fill="#D9982E"/><circle cx="146" cy="320" r="22" fill="#D9982E"/><circle cx="204" cy="320" r="22" fill="#D9982E"/><circle cx="262" cy="320" r="22" fill="#D9982E"/><circle cx="320" cy="320" r="22" fill="#D9982E"/><circle cx="378" cy="320" r="22" fill="#D9982E"/><circle cx="436" cy="320" r="22" fill="#D9982E"/><circle cx="494" cy="320" r="22" fill="#D9982E"/><circle cx="552" cy="320" r="22" fill="#D9982E"/><circle cx="30" cy="378" r="22" fill="#D9982E"/><circle cx="88" cy="378" r="22" fill="#D9982E"/><circle cx="146" cy="378" r="22" fill="#D9982E"/><circle cx="204" cy="378" r="22" fill="#D9982E"/><circle cx="262" cy="378" r="22" fill="#D9982E"/><circle cx="320" cy="378" r="22" fill="#D9982E"/><circle cx="378" cy="378" r="22" fill="#D9982E"/><circle cx="436" cy="378" r="22" fill="#D9982E"/><circle cx="494" cy="378" r="22" fill="#D9982E"/><circle cx="552" cy="378" r="22" fill="#D9982E"/><circle cx="30" cy="436" r="22" fill="#D9982E"/><circle cx="88" cy="436" r="22" fill="#D9982E"/><circle cx="146" cy="436" r="22" fill="#D9982E"/><circle cx="204" cy="436" r="22" fill="#D9982E"/><circle cx="262" cy="436" r="22" fill="#D9982E"/><animate attributeName="opacity" values="0;0;1" keyTimes="0;.2;.45" dur="3s" begin="0s"/></g><g><circle cx="30" cy="30" r="22" fill="#3D6B4F"/><circle cx="88" cy="30" r="22" fill="#3D6B4F"/><circle cx="146" cy="30" r="22" fill="#3D6B4F"/><circle cx="204" cy="30" r="22" fill="#3D6B4F"/><circle cx="262" cy="30" r="22" fill="#3D6B4F"/><circle cx="320" cy="30" r="22" fill="#3D6B4F"/><circle cx="378" cy="30" r="22" fill="#3D6B4F"/><circle cx="436" cy="30" r="22" fill="#3D6B4F"/><circle cx="494" cy="30" r="22" fill="#3D6B4F"/><circle cx="552" cy="30" r="22" fill="#3D6B4F"/><circle cx="30" cy="88" r="22" fill="#3D6B4F"/><circle cx="88" cy="88" r="22" fill="#3D6B4F"/><circle cx="146" cy="88" r="22" fill="#3D6B4F"/><circle cx="204" cy="88" r="22" fill="#3D6B4F"/><animate attributeName="opacity" values="0;0;1" keyTimes="0;.6;.85" dur="3s" begin="0s"/></g></svg></div>
+<div class="col" style="flex:1;gap:28px">
+<div class="a" style="--i:2;display:flex;gap:22px;align-items:center"><div style="width:36px;height:36px;border-radius:50%;background:#D9982E;flex:none"></div><p style="font-size:30px"><b>About 3 in 4</b> small businesses use AI in some form</p></div>
+<div class="a" style="--i:4;display:flex;gap:22px;align-items:center"><div style="width:36px;height:36px;border-radius:50%;background:#3D6B4F;flex:none"></div><p style="font-size:30px">Only <b>about 14%</b> have built it into core operations</p></div>
+<p class="txt a" style="--i:5">About half of small firms using AI invested nothing in training or integration.</p>
+<p class="lbl ev a f" style="--i:6">Public evidence</p>
+<div class="fragment" style="border-left:6px solid #3D6B4F;padding-left:24px"><p class="mono" style="color:#3D6B4F">Forecasting waits until</p><p style="font-size:28px;line-height:1.4;margin-top:8px">a Go at the week-10 gate, four months of reliable item- and hour-level sales data, and staff workload stable through the morning peak.</p></div>
+</div></div></div>
+<p class="source">Goldman Sachs (2026), 10,000 Small Businesses Voices; SBA Office of Advocacy (2025). Dots show the stated shares.</p>
+<aside>SPEAKER: Siddi
+TIMING: 19:35 to 20:20 (45 seconds)
+CLICKS: None for the dots. One click shows the three conditions.
+SAY: One thing we’re deliberately not recommending: AI demand forecasting. Our team’s first idea included it. But look at the research. Goldman Sachs found about three in four small businesses use AI in some form, those are the gold dots, but only about fourteen percent have built it into core operations, the green ones. And the Small Business Administration found about half of small firms using AI put nothing into training. Tools get bought, habits don’t change. Forecasting also needs clean sales data by item and hour, which this café doesn’t have yet. [Click] So forecasting waits for three things: a Go at the gate, four months of reliable data, and stable staff workload.</aside>
+</section></template>
+<template data-id="plan"><section id="plan" class="change foot" data-transition="magic">
+<p class="stamp">11:20 AM · <b>CHANGE</b> · THE TWELVE WEEKS</p>
+<div class="rail"><div class="seg u dim"></div><div class="seg c"></div><div class="seg r dim"></div></div>
+<div class="mk" style="left:1568px"></div>
+<h2 class="a" style="--i:0">Twelve weeks, with the brakes built in</h2>
+<p class="lede a" style="--i:1">One rule: make the smallest change that tests the biggest assumption.</p>
+<div style="position:relative;width:1664px;height:580px;margin-top:24px">
+<div class="a f" style="--i:2;position:absolute;left:0;top:540px;width:1664px;height:40px"><svg aria-label="A week marker walks across the sixteen weeks" viewBox="0 0 1664 40" width="1664" height="40" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="16" width="1248" height="8" rx="4" fill="#241A14"/><rect x="1248" y="16" width="416" height="8" rx="4" fill="#B9A48C"/><circle cx="16" cy="20" r="16" fill="#D9982E"><animateMotion path="M0 0 L1232 0" dur="6s" begin="0s" repeatCount="indefinite"/></circle></svg></div>
+<div class="a d" style="--i:2;position:absolute;left:0px;top:70px;width:198px;box-sizing:border-box;padding:18px 18px;border-radius:14px;background:#B23F17"><p class="mono" style="color:#FFFAF2;font-size:24px">Wk 1–2</p><p style="font-size:28px;font-weight:800;color:#FFFAF2;margin-top:6px">Baseline</p></div><p class="small a f" style="--i:8;position:absolute;left:0px;top:230px;width:240px;color:#241A14">Count the line and who leaves. Confirm the register setup.</p><p class="lbl a f" style="--i:2;position:absolute;left:0px;top:0px;border-color:#B23F17;color:#B23F17">Unfreeze</p><div class="a d" style="--i:3;position:absolute;left:208px;top:70px;width:198px;box-sizing:border-box;padding:18px 18px;border-radius:14px;background:#8A6A4F"><p class="mono" style="color:#FFFAF2;font-size:24px">Wk 3–4</p><p style="font-size:28px;font-weight:800;color:#FFFAF2;margin-top:6px">Confirm</p></div><p class="small a f" style="--i:9;position:absolute;left:208px;top:390px;width:278px;color:#241A14">Written quote, Boston availability, fees. Build the menu only after approval.</p><div class="a d" style="--i:4;position:absolute;left:416px;top:70px;width:406px;box-sizing:border-box;padding:18px 18px;border-radius:14px;background:#3D6B4F"><p class="mono" style="color:#FFFAF2;font-size:24px">Wk 5–8</p><p style="font-size:28px;font-weight:800;color:#FFFAF2;margin-top:6px">Pilot, off peak</p></div><p class="small a f" style="--i:10;position:absolute;left:416px;top:230px;width:406px;color:#241A14">Live roughly 10am to 4pm. One barista owns the mobile queue, with cover.</p><p class="lbl a f" style="--i:4;position:absolute;left:416px;top:0px;border-color:#3D6B4F;color:#3D6B4F">Change</p><div class="a d" style="--i:5;position:absolute;left:832px;top:70px;width:198px;box-sizing:border-box;padding:18px 18px;border-radius:14px;background:#6E9A7C"><p class="mono" style="color:#FFFAF2;font-size:24px">Wk 9–10</p><p style="font-size:28px;font-weight:800;color:#FFFAF2;margin-top:6px">Review</p></div><p class="small a f" style="--i:11;position:absolute;left:832px;top:390px;width:278px;color:#241A14">Compare with the baseline. Run the gate.</p><div class="a d" style="--i:6;position:absolute;left:1040px;top:70px;width:198px;box-sizing:border-box;padding:18px 18px;border-radius:14px;background:#5A3A24"><p class="mono" style="color:#FFFAF2;font-size:24px">Wk 11–12</p><p style="font-size:28px;font-weight:800;color:#FFFAF2;margin-top:6px">Scale or stop</p></div><p class="small a f" style="--i:12;position:absolute;left:1040px;top:230px;width:240px;color:#241A14">If go, extend to the morning peak with the cap.</p><p class="lbl a f" style="--i:6;position:absolute;left:1040px;top:0px;border-color:#5A3A24;color:#5A3A24">Refreeze</p><div class="a d" style="--i:7;position:absolute;left:1248px;top:70px;width:406px;box-sizing:border-box;padding:18px 18px;border-radius:14px;border:3px dashed #B9A48C;background:#F5EEE3"><p class="mono" style="color:#241A14;font-size:24px">Wk 13–16</p><p style="font-size:28px;font-weight:800;color:#241A14;margin-top:6px">Extension</p></div><p class="small a f" style="--i:13;position:absolute;left:1248px;top:390px;width:486px;color:#241A14">Only if the gate says adjust.</p>
+</div>
+<p class="source">Our implementation plan, Table 5. Weeks 13 to 16 run only after an ‘adjust’ decision.</p>
+<aside>SPEAKER: Siddi
+TIMING: 20:20 to 21:10 (50 seconds)
+CLICKS: None. The gold marker walks through the weeks.
+SAY: Here’s the whole plan on one line. Our one rule: make the smallest change that tests the biggest assumption. Weeks one and two, baseline: just count the line and count who leaves, that’s Lewin’s unfreeze, because now the owner and staff see the same number. Weeks three and four, get everything confirmed in writing. Weeks five to eight, the pilot, only off peak, roughly ten to four, so people learn it when the shop is calm. That’s the change. Weeks nine and ten, review and decide. Eleven and twelve, scale to the morning or switch it off. Krupali will show you how we keep it safe.</aside>
+</section></template>
+<template data-id="guard"><section id="guard" class="change" data-transition="magic">
+<p class="stamp">11:30 AM · <b>CHANGE</b> · PROTECTING THE COUNTER</p>
+<div class="rail"><div class="seg u dim"></div><div class="seg c"></div><div class="seg r dim"></div></div>
+<div class="mk" style="left:1585px"></div>
+<iframe class="embed" style="position:absolute;left:792px;top:250px;width:1000px;height:650px;border:0;background:transparent" data-src="&lt;style&gt;html,body{margin:0;height:100%;overflow:hidden;background:transparent}canvas{display:block}&lt;/style&gt;&lt;canvas id=&quot;c&quot;&gt;&lt;/canvas&gt;&lt;script&gt;
+var W=1000,H=650,c=document.getElementById(&#x27;c&#x27;),x=c.getContext(&#x27;2d&#x27;);
+function fit(){var s=Math.min(innerWidth/W,innerHeight/H),d=window.devicePixelRatio||1;c.width=W*s*d;c.height=H*s*d;c.style.width=W*s+&#x27;px&#x27;;c.style.height=H*s+&#x27;px&#x27;;x.setTransform(s*d,0,0,s*d,0,0)}
+addEventListener(&#x27;resize&#x27;,fit);fit();
+var K={bg:&#x27;#FFFAF2&#x27;,line:&#x27;#E4D5C0&#x27;,ink:&#x27;#241A14&#x27;,mute:&#x27;#6B5A4C&#x27;,rust:&#x27;#B23F17&#x27;,green:&#x27;#3D6B4F&#x27;,gold:&#x27;#D9982E&#x27;,crema:&#x27;#E9D3B0&#x27;,mint:&#x27;#E2EADF&#x27;};
+var FONT=&#x27;system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif&#x27;;
+var MIN=0.4,clock=600,walk=[],slots={},paused=0,served=0,msg=&#x27;&#x27;,msgT=0,svc=null,nextW=1,nextM=0.8,last=null,tid=0,cur=null;
+function slotOf(m){return Math.floor(m/15)*15}
+function fmt(m){var h=Math.floor(m/60),mm=Math.floor(m%60);return (h&gt;12?h-12:h)+&#x27;:&#x27;+(mm&lt;10?&#x27;0&#x27;:&#x27;&#x27;)+mm}
+function addMobile(){var s=slotOf(clock)+15,bumped=false;while((slots[s]||[]).length&gt;=3){s+=15;bumped=true}
+ (slots[s]=slots[s]||[]).push({id:tid++,due:s+15});if(bumped){msg=&#x27;Slot full: order moved to &#x27;+fmt(s);msgT=2.2}}
+function pending(){var a=[];Object.keys(slots).forEach(function(k){slots[k].forEach(function(t){if(Number(k)&lt;=clock)a.push(t)})});return a}
+function step(dt){
+ clock+=dt/MIN;
+ nextW-=dt;if(nextW&lt;=0){walk.push({x:-30});nextW=1.2+Math.random()*1.6}
+ if(paused&gt;0){paused-=dt/MIN;if(paused&lt;=0){msg=&#x27;Mobile ordering back on&#x27;;msgT=1.8}}
+ else{nextM-=dt;if(nextM&lt;=0){addMobile();nextM=0.9+Math.random()*1.0}
+  if(walk.length&gt;=6){paused=15;msg=&#x27;Line is long: barista pauses mobile for 15 min&#x27;;msgT=2.6}}
+ walk.forEach(function(p,i){var tx=430-i*62;p.x+=(tx-p.x)*Math.min(1,dt*3)});
+ if(svc){svc.t+=dt;if(svc.t&gt;1.5){served++;svc=null}}
+ if(!svc){var late=pending().filter(function(t){return clock&gt;t.due-4});
+  if(late.length){var t=late[0];Object.keys(slots).forEach(function(k){slots[k]=slots[k].filter(function(z){return z!==t})});svc={t:0,kind:&#x27;m&#x27;};cur=&#x27;Mobile order past its time: served now&#x27;}
+  else if(walk.length&amp;&amp;walk[0].x&gt;420){walk.shift();svc={t:0,kind:&#x27;w&#x27;};cur=&#x27;Customer in front served first&#x27;}
+  else{var r=pending();if(r.length){var t2=r[0];Object.keys(slots).forEach(function(k){slots[k]=slots[k].filter(function(z){return z!==t2})});svc={t:0,kind:&#x27;m&#x27;};cur=&#x27;Mobile order ready: name called out&#x27;}}}
+ Object.keys(slots).forEach(function(k){if(Number(k)&lt;clock-45)delete slots[k]});
+ if(msgT&gt;0)msgT-=dt;
+}
+function draw(){
+ x.clearRect(0,0,W,H);x.fillStyle=K.bg;x.beginPath();x.roundRect(0,0,W,H,26);x.fill();x.strokeStyle=K.line;x.lineWidth=3;x.stroke();
+ x.font=&#x27;600 26px &#x27;+FONT;x.fillStyle=K.mute;x.textAlign=&#x27;left&#x27;;x.fillText(&#x27;WALK-IN LINE&#x27;,36,52);
+ x.textAlign=&#x27;right&#x27;;x.fillStyle=K.ink;x.font=&#x27;700 40px &#x27;+FONT;x.fillText(fmt(clock),W-36,58);x.textAlign=&#x27;left&#x27;;
+ x.fillStyle=K.ink;x.beginPath();x.roundRect(480,90,120,150,14);x.fill();
+ walk.forEach(function(p){x.fillStyle=K.crema;x.beginPath();x.arc(p.x,130,16,0,7);x.fill();x.beginPath();x.roundRect(p.x-20,150,40,70,16);x.fill()});
+ x.fillStyle=svc?(svc.kind===&#x27;m&#x27;?K.green:K.gold):K.line;x.beginPath();x.arc(540,70,16,0,7);x.fill();
+ x.font=&#x27;600 26px &#x27;+FONT;x.fillStyle=K.ink;x.fillText(cur||&#x27;&#x27;,630,180,350);
+ x.fillStyle=K.mute;x.fillText(&#x27;MOBILE TICKETS, MAX 3 PER 15-MINUTE SLOT&#x27;,36,300);
+ var base=slotOf(clock);
+ for(var i=0;i&lt;4;i++){var s=base+i*15,X=36+i*236,Y=320;
+  x.fillStyle=i===0?K.mint:&#x27;#F5EEE3&#x27;;x.beginPath();x.roundRect(X,Y,216,200,16);x.fill();
+  x.fillStyle=K.ink;x.font=&#x27;700 30px &#x27;+FONT;x.fillText(fmt(s),X+18,Y+44);
+  var ts=slots[s]||[];x.font=&#x27;600 24px &#x27;+FONT;x.fillStyle=ts.length&gt;=3?K.rust:K.mute;x.fillText(ts.length+&#x27; / 3&#x27;,X+140,Y+44);
+  ts.forEach(function(t,j){var late=clock&gt;t.due-4;x.fillStyle=late?K.gold:K.green;x.beginPath();x.roundRect(X+18,Y+64+j*42,180,34,8);x.fill();x.fillStyle=&#x27;#FFFAF2&#x27;;x.font=&#x27;600 24px &#x27;+FONT;x.fillText(&#x27;Order &#x27;+(t.id+101),X+30,Y+89+j*42)})}
+ if(paused&gt;0){x.fillStyle=&#x27;rgba(36,26,20,.82)&#x27;;x.beginPath();x.roundRect(36,320,928,200,16);x.fill();x.fillStyle=&#x27;#FFFAF2&#x27;;x.font=&#x27;700 34px &#x27;+FONT;x.textAlign=&#x27;center&#x27;;x.fillText(&#x27;Mobile ordering paused · &#x27;+Math.ceil(paused)+&#x27; min left&#x27;,W/2,428);x.textAlign=&#x27;left&#x27;}
+ x.font=&#x27;600 26px &#x27;+FONT;x.fillStyle=msgT&gt;0?K.rust:K.mute;x.fillText(msgT&gt;0?msg:&#x27;Served so far: &#x27;+served,36,580);
+ x.font=&#x27;500 24px &#x27;+FONT;x.fillStyle=K.mute;x.fillText(&#x27;Made-up arrivals. Shows how the rules work, not a forecast.&#x27;,36,622);
+}
+function loop(ts){if(last==null)last=ts;var dt=Math.min(0.05,(ts-last)/1000);last=ts;step(dt);draw();requestAnimationFrame(loop)}
+for(var w=0;w&lt;3;w++)walk.push({x:430-w*62});addMobile();addMobile();
+requestAnimationFrame(loop);
+&lt;/script&gt;" title="Live simulation"></iframe>
+<div class="col" style="width:600px;gap:28px">
+<h2 class="a" style="--i:0">Four rules keep phones from jumping the line</h2>
+<div class="a l" style="--i:2;display:flex;gap:20px;align-items:flex-start"><div class="chip g"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="11" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></div><div><h3 style="font-size:30px">A cap</h3><p class="small" style="color:#241A14;margin-top:4px">At most 3 mobile orders per 15-minute slot.</p></div></div><div class="a l" style="--i:3;display:flex;gap:20px;align-items:flex-start"><div class="chip g"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.8"/><path d="M2.5 20.5a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.8 3.8 0 0 1 0 7.2"/><path d="M18 14.6a6.5 6.5 0 0 1 3.5 5.9"/></svg></div><div><h3 style="font-size:30px">The counter rule</h3><p class="small" style="color:#241A14;margin-top:4px">The person present is served first, unless a mobile order is past its time.</p></div></div><div class="a l" style="--i:4;display:flex;gap:20px;align-items:flex-start"><div class="chip g"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v5l3.5 2"/></svg></div><div><h3 style="font-size:30px">A pause switch</h3><p class="small" style="color:#241A14;margin-top:4px">Any barista can pause mobile for 15 minutes, without asking. Each pause is logged.</p></div></div><div class="a l" style="--i:5;display:flex;gap:20px;align-items:flex-start"><div class="chip g"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.8-.9L3 21l2-5.2A8.4 8.4 0 1 1 21 11.5z"/></svg></div><div><h3 style="font-size:30px">Name at pickup</h3><p class="small" style="color:#241A14;margin-top:4px">Every order handed over by name, out loud.</p></div></div>
+<p class="lbl il a f" style="--i:7">Illustrative simulation</p>
+</div>
+<aside>SPEAKER: Krupali
+TIMING: 21:10 to 22:10 (60 seconds)
+CLICKS: None. The simulation runs by itself. Point at a full slot, and wait for the pause banner, it appears when the walk-in line reaches six.
+SAY: Thanks Siddi. This is where the change could actually go wrong, so it’s the heart of our plan. Four rules, running live on the right. One, a cap: at most three mobile orders per fifteen-minute slot. Watch, when a slot fills, the next order moves to a later slot. Two, the counter rule: the person standing there is served first, unless a mobile order is past its promised time, that’s when a ticket turns gold. Three, a pause switch: when the line gets long, any barista can switch mobile off for fifteen minutes without asking. Four, every order is called out by name. The arrival speeds here are made up; the rules are exactly the ones in our plan.</aside>
+</section></template>
+<template data-id="changemodels"><section id="changemodels" class="change foot" data-transition="magic">
+<p class="stamp">11:40 AM · <b>CHANGE</b> · THE PEOPLE SIDE</p>
+<div class="rail"><div class="seg u dim"></div><div class="seg c"></div><div class="seg r dim"></div></div>
+<div class="mk" style="left:1602px"></div>
+<h2 class="a" style="--i:0">Two more change models, sized for five people</h2>
+<div class="body"><div class="row" style="gap:64px;align-items:flex-start">
+<div class="col" style="width:640px;gap:24px">
+<p class="mono a f" style="--i:1;color:#3D6B4F">Kotter · just 3 of his 8 steps</p>
+<p class="txt a f" style="--i:2">A five-person café does not need a change programme.</p>
+<div class="a l" style="--i:3;display:flex;gap:18px;align-items:flex-start"><p class="key" style="background:#3D6B4F">1</p><p style="font-size:28px;line-height:1.35"><b>Urgency</b> comes from the baseline walk-away count, not from our arguments</p></div><div class="a l" style="--i:4;display:flex;gap:18px;align-items:flex-start"><p class="key" style="background:#3D6B4F">2</p><p style="font-size:28px;line-height:1.35"><b>A guiding team of two</b> the owner and the lead barista</p></div><div class="a l" style="--i:5;display:flex;gap:18px;align-items:flex-start"><p class="key" style="background:#3D6B4F">3</p><p style="font-size:28px;line-height:1.35"><b>Short-term wins</b> reported every week, so progress stays visible</p></div>
+</div>
+<div class="col" style="flex:1;gap:12px">
+<p class="mono a f" style="--i:1;color:#3D6B4F">ADKAR · applied to each staff member, read bottom to top</p>
+<div class="a d" style="--i:4;display:flex;gap:20px;align-items:center;background:#FFFAF2;border:2px solid #E4D5C0;border-radius:16px;padding:14px 22px"><p class="big" style="font-size:52px;width:48px;color:#3D6B4F">R</p><div style="flex:1"><p style="font-size:28px;font-weight:800">Reinforcement</p><p class="small" style="color:#241A14">A weekly check-in, and the owner acts on at least one thing staff raise.</p></div></div><div class="a d" style="--i:6;display:flex;gap:20px;align-items:center;background:#E9D3B0;border:2px solid #B23F17;border-radius:16px;padding:14px 22px"><p class="big" style="font-size:52px;width:48px;color:#B23F17">A</p><div style="flex:1"><p style="font-size:28px;font-weight:800">Ability  ·  our hypothesis</p><p class="small" style="color:#241A14">Our hypothesis: the real constraint is confusion under pressure. Unverified until interviews.</p></div></div><div class="a d" style="--i:8;display:flex;gap:20px;align-items:center;background:#FFFAF2;border:2px solid #E4D5C0;border-radius:16px;padding:14px 22px"><p class="big" style="font-size:52px;width:48px;color:#3D6B4F">K</p><div style="flex:1"><p style="font-size:28px;font-weight:800">Knowledge</p><p class="small" style="color:#241A14">Two short practice shifts using pretend orders.</p></div></div><div class="a d" style="--i:10;display:flex;gap:20px;align-items:center;background:#FFFAF2;border:2px solid #E4D5C0;border-radius:16px;padding:14px 22px"><p class="big" style="font-size:52px;width:48px;color:#3D6B4F">D</p><div style="flex:1"><p style="font-size:28px;font-weight:800">Desire</p><p class="small" style="color:#241A14">Give the lead barista real authority over the workflow design.</p></div></div><div class="a d" style="--i:12;display:flex;gap:20px;align-items:center;background:#FFFAF2;border:2px solid #E4D5C0;border-radius:16px;padding:14px 22px"><p class="big" style="font-size:52px;width:48px;color:#3D6B4F">A</p><div style="flex:1"><p style="font-size:28px;font-weight:800">Awareness</p><p class="small" style="color:#241A14">Share the baseline numbers with the team before anything is set up.</p></div></div>
+</div></div></div>
+<p class="source">Kotter (1996), Leading change; Hiatt (2006), ADKAR. Applied as in section 3.2 of our report.</p>
+<aside>SPEAKER: Krupali
+TIMING: 22:10 to 23:10 (60 seconds)
+CLICKS: None. The ADKAR ladder builds from the bottom up.
+SAY: Lewin gave us the shape. Two other course models handle the people. From Kotter we only use three of his eight steps, because a five-person café doesn’t need a change programme. Urgency comes from the walk-away count, not from us. The guiding team is just two people, the owner and the lead barista. And small wins get reported every week. Then ADKAR, which we can apply to each staff member individually, which is rare. Awareness, share the numbers. Desire, give the lead barista real authority. Knowledge, two practice shifts with pretend orders. Ability, and this is our hypothesis, not a fact: the real problem may be confusion under pressure, not unwillingness. And Reinforcement, a weekly check-in where the owner actually acts on what staff say.</aside>
+</section></template>
+<template data-id="raci"><section id="raci" class="change foot" data-transition="magic">
+<p class="stamp">11:50 AM · <b>CHANGE</b> · WHO DOES WHAT</p>
+<div class="rail"><div class="seg u dim"></div><div class="seg c"></div><div class="seg r dim"></div></div>
+<div class="mk" style="left:1619px"></div>
+<h2 class="a" style="--i:0">The café runs this, and the barista teaches it</h2>
+<div class="body" style="gap:10px;margin-top:24px"><div class="a f" style="--i:1;display:flex;padding:0 20px"><p class="mono" style="width:600px;color:#6B5A4C">Activity</p><p class="mono" style="flex:1;text-align:center;color:#6B5A4C">Owner</p><p class="mono" style="flex:1;text-align:center;color:#6B5A4C">Lead barista</p><p class="mono" style="flex:1;text-align:center;color:#6B5A4C">Baristas</p></div><div class="a l" style="--i:2;display:flex;align-items:center;padding:7px 20px;border-radius:12px;background:#FFFAF2;border:2px solid #E4D5C0"><p style="width:600px;font-size:26px;font-weight:500">Baseline measurement</p><div style="flex:1;display:flex;justify-content:center"><p style="width:180px;text-align:center;background:#F5EEE3;color:#6B5A4C;border-radius:10px;padding:4px 0;font-size:26px;font-weight:700;font-family:'IBM Plex Mono',monospace">A</p></div><div style="flex:1;display:flex;justify-content:center"><p style="width:180px;text-align:center;background:#3D6B4F;color:#FFFAF2;border-radius:10px;padding:4px 0;font-size:26px;font-weight:700;font-family:'IBM Plex Mono',monospace">R</p></div><div style="flex:1;display:flex;justify-content:center"><p style="width:180px;text-align:center;background:#F5EEE3;color:#6B5A4C;border-radius:10px;padding:4px 0;font-size:26px;font-weight:700;font-family:'IBM Plex Mono',monospace">C</p></div></div><div class="a l" style="--i:3;display:flex;align-items:center;padding:7px 20px;border-radius:12px;background:#FFFAF2;border:2px solid #E4D5C0"><p style="width:600px;font-size:26px;font-weight:500">Confirming vendor fees and terms</p><div style="flex:1;display:flex;justify-content:center"><p style="width:180px;text-align:center;background:#B23F17;color:#FFFAF2;border-radius:10px;padding:4px 0;font-size:26px;font-weight:700;font-family:'IBM Plex Mono',monospace">R, A</p></div><div style="flex:1;display:flex;justify-content:center"><p style="width:180px;text-align:center;background:#F5EEE3;color:#6B5A4C;border-radius:10px;padding:4px 0;font-size:26px;font-weight:700;font-family:'IBM Plex Mono',monospace">C</p></div><div style="flex:1;display:flex;justify-content:center"><p style="width:180px;text-align:center;background:#F5EEE3;color:#6B5A4C;border-radius:10px;padding:4px 0;font-size:26px;font-weight:700;font-family:'IBM Plex Mono',monospace">I</p></div></div><div class="a l" style="--i:4;display:flex;align-items:center;padding:7px 20px;border-radius:12px;background:#FFFAF2;border:2px solid #E4D5C0"><p style="width:600px;font-size:26px;font-weight:500">Vendor decision</p><div style="flex:1;display:flex;justify-content:center"><p style="width:180px;text-align:center;background:#B23F17;color:#FFFAF2;border-radius:10px;padding:4px 0;font-size:26px;font-weight:700;font-family:'IBM Plex Mono',monospace">R, A</p></div><div style="flex:1;display:flex;justify-content:center"><p style="width:180px;text-align:center;background:#F5EEE3;color:#6B5A4C;border-radius:10px;padding:4px 0;font-size:26px;font-weight:700;font-family:'IBM Plex Mono',monospace">C</p></div><div style="flex:1;display:flex;justify-content:center"><p style="width:180px;text-align:center;background:#F5EEE3;color:#6B5A4C;border-radius:10px;padding:4px 0;font-size:26px;font-weight:700;font-family:'IBM Plex Mono',monospace">I</p></div></div><div class="a l" style="--i:5;display:flex;align-items:center;padding:7px 20px;border-radius:12px;background:#E2EADF;border:2px solid #3D6B4F"><p style="width:600px;font-size:26px;font-weight:800">Workflow and ticket design</p><div style="flex:1;display:flex;justify-content:center"><p style="width:180px;text-align:center;background:#F5EEE3;color:#6B5A4C;border-radius:10px;padding:4px 0;font-size:26px;font-weight:700;font-family:'IBM Plex Mono',monospace">A</p></div><div style="flex:1;display:flex;justify-content:center"><p style="width:180px;text-align:center;background:#3D6B4F;color:#FFFAF2;border-radius:10px;padding:4px 0;font-size:26px;font-weight:700;font-family:'IBM Plex Mono',monospace">R</p></div><div style="flex:1;display:flex;justify-content:center"><p style="width:180px;text-align:center;background:#F5EEE3;color:#6B5A4C;border-radius:10px;padding:4px 0;font-size:26px;font-weight:700;font-family:'IBM Plex Mono',monospace">C</p></div></div><div class="a l" style="--i:6;display:flex;align-items:center;padding:7px 20px;border-radius:12px;background:#E2EADF;border:2px solid #3D6B4F"><p style="width:600px;font-size:26px;font-weight:800">Staff training</p><div style="flex:1;display:flex;justify-content:center"><p style="width:180px;text-align:center;background:#F5EEE3;color:#6B5A4C;border-radius:10px;padding:4px 0;font-size:26px;font-weight:700;font-family:'IBM Plex Mono',monospace">I</p></div><div style="flex:1;display:flex;justify-content:center"><p style="width:180px;text-align:center;background:#3D6B4F;color:#FFFAF2;border-radius:10px;padding:4px 0;font-size:26px;font-weight:700;font-family:'IBM Plex Mono',monospace">R, A</p></div><div style="flex:1;display:flex;justify-content:center"><p style="width:180px;text-align:center;background:#8FBF9F;color:#241A14;border-radius:10px;padding:4px 0;font-size:26px;font-weight:700;font-family:'IBM Plex Mono',monospace">R</p></div></div><div class="a l" style="--i:7;display:flex;align-items:center;padding:7px 20px;border-radius:12px;background:#FFFAF2;border:2px solid #E4D5C0"><p style="width:600px;font-size:26px;font-weight:500">Running the pilot</p><div style="flex:1;display:flex;justify-content:center"><p style="width:180px;text-align:center;background:#F5EEE3;color:#6B5A4C;border-radius:10px;padding:4px 0;font-size:26px;font-weight:700;font-family:'IBM Plex Mono',monospace">A</p></div><div style="flex:1;display:flex;justify-content:center"><p style="width:180px;text-align:center;background:#3D6B4F;color:#FFFAF2;border-radius:10px;padding:4px 0;font-size:26px;font-weight:700;font-family:'IBM Plex Mono',monospace">R</p></div><div style="flex:1;display:flex;justify-content:center"><p style="width:180px;text-align:center;background:#8FBF9F;color:#241A14;border-radius:10px;padding:4px 0;font-size:26px;font-weight:700;font-family:'IBM Plex Mono',monospace">R</p></div></div><div class="a l" style="--i:8;display:flex;align-items:center;padding:7px 20px;border-radius:12px;background:#FFFAF2;border:2px solid #E4D5C0"><p style="width:600px;font-size:26px;font-weight:500">Weekly measurement</p><div style="flex:1;display:flex;justify-content:center"><p style="width:180px;text-align:center;background:#F5EEE3;color:#6B5A4C;border-radius:10px;padding:4px 0;font-size:26px;font-weight:700;font-family:'IBM Plex Mono',monospace">A</p></div><div style="flex:1;display:flex;justify-content:center"><p style="width:180px;text-align:center;background:#3D6B4F;color:#FFFAF2;border-radius:10px;padding:4px 0;font-size:26px;font-weight:700;font-family:'IBM Plex Mono',monospace">R</p></div><div style="flex:1;display:flex;justify-content:center"><p style="width:180px;text-align:center;background:#F5EEE3;color:#6B5A4C;border-radius:10px;padding:4px 0;font-size:26px;font-weight:700;font-family:'IBM Plex Mono',monospace">C</p></div></div><div class="a l" style="--i:9;display:flex;align-items:center;padding:7px 20px;border-radius:12px;background:#FFFAF2;border:2px solid #E4D5C0"><p style="width:600px;font-size:26px;font-weight:500">Go, adjust or stop decision</p><div style="flex:1;display:flex;justify-content:center"><p style="width:180px;text-align:center;background:#B23F17;color:#FFFAF2;border-radius:10px;padding:4px 0;font-size:26px;font-weight:700;font-family:'IBM Plex Mono',monospace">R, A</p></div><div style="flex:1;display:flex;justify-content:center"><p style="width:180px;text-align:center;background:#F5EEE3;color:#6B5A4C;border-radius:10px;padding:4px 0;font-size:26px;font-weight:700;font-family:'IBM Plex Mono',monospace">C</p></div><div style="flex:1;display:flex;justify-content:center"><p style="width:180px;text-align:center;background:#F5EEE3;color:#6B5A4C;border-radius:10px;padding:4px 0;font-size:26px;font-weight:700;font-family:'IBM Plex Mono',monospace">C</p></div></div></div>
+<p class="txt a f" style="--i:11;margin-top:18px"><b style="color:#241A14">R</b> responsible, does it · <b style="color:#241A14">A</b> accountable, signs off · <b style="color:#241A14">C</b> consulted · <b style="color:#241A14">I</b> informed</p>
+<p class="source">Table 6 of our report. The person whose working life changes most shapes and teaches the new routine.</p>
+<aside>SPEAKER: Krupali
+TIMING: 23:10 to 23:50 (40 seconds)
+CLICKS: None. Rows slide in.
+SAY: Who does what. A RACI chart: R means you do it, A means you sign off, C means you’re consulted, I means you’re told. Two choices we made on purpose, the two green rows. The lead barista designs the workflow, and is accountable for training, not the owner. Why? Because the person whose working day changes most should shape and teach the new routine. In a café this size there’s no middle manager to absorb a bad design. If the staff find it awkward, they’ll quietly work around it, and that workaround becomes the process.</aside>
+</section></template>
+<template data-id="measure"><section id="measure" class="change foot" data-transition="magic">
+<p class="stamp">12:00 PM · <b>CHANGE</b> · HOW WE WILL KNOW</p>
+<div class="rail"><div class="seg u dim"></div><div class="seg c"></div><div class="seg r dim"></div></div>
+<div class="mk" style="left:1636px"></div>
+<h2 class="a" style="--i:0">One target, four guardrails</h2>
+<div class="body"><div class="row" style="gap:80px;align-items:center">
+<div class="col a f" style="--i:1;gap:14px"><svg aria-label="Dutch Bros reached 8% then 11%; our proposed target is 8% by week 8" viewBox="0 0 640 420" width="640" height="420" xmlns="http://www.w3.org/2000/svg"><rect x="40" y="160" width="150" height="240" rx="12" fill="#B9A48C"><animate attributeName="height" values="0;0;240" keyTimes="0;0.20;1" dur="1.8s" begin="0s"/><animate attributeName="y" values="400;400;160" keyTimes="0;0.20;1" dur="1.8s" begin="0s"/></rect><rect x="240" y="70" width="150" height="330" rx="12" fill="#8A6A4F"><animate attributeName="height" values="0;0;330" keyTimes="0;0.35;1" dur="1.8s" begin="0s"/><animate attributeName="y" values="400;400;70" keyTimes="0;0.35;1" dur="1.8s" begin="0s"/></rect><rect x="440" y="160" width="150" height="240" rx="12" fill="none" stroke="#3D6B4F" stroke-width="6" stroke-dasharray="14 10"/><path d="M20 160 L620 160" stroke="#3D6B4F" stroke-width="3" stroke-dasharray="6 8"/><rect x="0" y="400" width="640" height="5" fill="#241A14"/></svg><div style="display:flex"><div class="col" style="width:200px;padding-left:40px"><p class="big" style="font-size:52px;color:#5A3A24">8%</p><p class="small" style="color:#241A14">Dutch Bros, first quarter</p></div><div class="col" style="width:200px;padding-left:40px"><p class="big" style="font-size:52px;color:#5A3A24">11%</p><p class="small" style="color:#241A14">Dutch Bros, next quarter</p></div><div class="col" style="width:200px;padding-left:40px"><p class="big" style="font-size:52px;color:#3D6B4F">8%</p><p class="small" style="color:#241A14">Our target, week 8</p></div></div><p class="lbl an" style="margin-top:8px">Proposed target, not a projection</p></div>
+<div class="col" style="flex:1;gap:6px">
+<p class="mono a f" style="--i:3;color:#3D6B4F">Must stay no worse than the baseline</p><div class="a r" style="--i:4;display:flex;justify-content:space-between;gap:20px;border-bottom:2px dotted #C9D8C6;padding:12px 0"><p style="font-size:28px;font-weight:700">Order accuracy</p><p class="small" style="color:#241A14;text-align:right">Remakes per shift</p></div><div class="a r" style="--i:5;display:flex;justify-content:space-between;gap:20px;border-bottom:2px dotted #C9D8C6;padding:12px 0"><p style="font-size:28px;font-weight:700">Preparation time</p><p class="small" style="color:#241A14;text-align:right">Within the promised pickup window</p></div><div class="a r" style="--i:6;display:flex;justify-content:space-between;gap:20px;border-bottom:2px dotted #C9D8C6;padding:12px 0"><p style="font-size:28px;font-weight:700">Staff workload</p><p class="small" style="color:#241A14;text-align:right">1 to 5, weekly, anonymous</p></div><div class="a r" style="--i:7;display:flex;justify-content:space-between;gap:20px;border-bottom:2px dotted #C9D8C6;padding:12px 0"><p style="font-size:28px;font-weight:700">Customer satisfaction</p><p class="small" style="color:#241A14;text-align:right">Short card at pickup</p></div>
+<div class="fragment" style="margin-top:28px;border-left:6px solid #D9982E;padding-left:22px"><p class="mono" style="color:#6B5A4C">Only if we expand to the morning peak</p><p style="font-size:28px;line-height:1.4;margin-top:6px">Wait time down 20%, and walk-aways cut by half.</p></div>
+</div></div></div>
+<p class="source">Dutch Bros figures: Quartz (2026). Measures from Table 7 of our report.</p>
+<aside>SPEAKER: Krupali
+TIMING: 23:50 to 24:35 (45 seconds)
+CLICKS: None for the bars. One click shows the morning-peak targets.
+SAY: How will we know if it worked? One target and four guardrails. The target: eight percent of transactions ordered by phone by week eight. We didn’t pull that from the air. Dutch Bros hit eight percent in its first quarter after launching mobile ordering, and eleven the next. Still, it’s a proposed target, not a projection. The guardrails matter just as much: order accuracy, prep time, staff workload and customer satisfaction must be no worse than the baseline. [Click] And only if we expand to the morning rush do we look for wait time down twenty percent and walk-aways cut in half.</aside>
+</section></template>
+<template data-id="risks"><section id="risks" class="change foot" data-transition="magic">
+<p class="stamp">12:10 PM · <b>CHANGE</b> · WHAT COULD GO WRONG</p>
+<div class="rail"><div class="seg u dim"></div><div class="seg c"></div><div class="seg r dim"></div></div>
+<div class="mk" style="left:1653px"></div>
+<h2 class="a" style="--i:0">The worst risks are about people, not software</h2>
+<div class="body"><div class="row" style="gap:56px;align-items:center">
+<div class="row a f" style="--i:1;gap:18px;width:1080px">
+<div class="col" style="width:140px"><p class="mono" style="color:#241A14;height:40px">Impact</p><p class="mono" style="height:130px;display:flex;align-items:center;color:#6B5A4C;margin-bottom:10px">Severe</p><p class="mono" style="height:186px;display:flex;align-items:center;color:#6B5A4C;margin-bottom:10px">High</p><p class="mono" style="height:214px;display:flex;align-items:center;color:#6B5A4C;margin-bottom:10px">Medium</p></div>
+<div class="col" style="flex:1;gap:10px"><div style="display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:130px 186px 214px;gap:10px"><div style="background:#EEDFCB;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px"><div class="a d" style="--i:5;display:flex;gap:12px;align-items:center;background:#FFFAF2;border-radius:12px;padding:10px 14px"><div style="width:22px;height:22px;border-radius:50%;background:#B23F17;flex:none"></div><p style="font-size:24px;font-weight:700;line-height:1.25">The café loses its character</p></div></div><div style="background:#EEDFCB;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px"></div><div style="background:#E9D3B0;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px"></div><div style="background:#F5EEE3;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px"></div><div style="background:#EEDFCB;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px"><div class="a d" style="--i:6;display:flex;gap:12px;align-items:center;background:#FFFAF2;border-radius:12px;padding:10px 14px"><div style="width:22px;height:22px;border-radius:50%;background:#B23F17;flex:none"></div><p style="font-size:24px;font-weight:700;line-height:1.25">Staff overload</p></div><div class="a d" style="--i:7;display:flex;gap:12px;align-items:center;background:#FFFAF2;border-radius:12px;padding:10px 14px"><div style="width:22px;height:22px;border-radius:50%;background:#5A3A24;flex:none"></div><p style="font-size:24px;font-weight:700;line-height:1.25">Unconfirmed JOE fees</p></div></div><div style="background:#EEDFCB;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px"><div class="a d" style="--i:8;display:flex;gap:12px;align-items:center;background:#FFFAF2;border-radius:12px;padding:10px 14px"><div style="width:22px;height:22px;border-radius:50%;background:#B23F17;flex:none"></div><p style="font-size:24px;font-weight:700;line-height:1.25">Mobile orders jump the line</p></div></div><div style="background:#F5EEE3;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px"></div><div style="background:#F5EEE3;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px"><div class="a d" style="--i:9;display:flex;gap:12px;align-items:center;background:#FFFAF2;border-radius:12px;padding:10px 14px"><div style="width:22px;height:22px;border-radius:50%;background:#5A3A24;flex:none"></div><p style="font-size:24px;font-weight:700;line-height:1.25">Register integration is awkward</p></div><div class="a d" style="--i:10;display:flex;gap:12px;align-items:center;background:#FFFAF2;border-radius:12px;padding:10px 14px"><div style="width:22px;height:22px;border-radius:50%;background:#5A3A24;flex:none"></div><p style="font-size:24px;font-weight:700;line-height:1.25">Low adoption, incl. the 10% fee</p></div></div><div style="background:#EEDFCB;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px"></div></div><div style="display:flex"><p class="mono" style="flex:1;text-align:center;color:#6B5A4C">Low</p><p class="mono" style="flex:1;text-align:center;color:#6B5A4C">Medium</p><p class="mono" style="flex:1;text-align:center;color:#6B5A4C">High</p></div><p class="mono" style="text-align:center;color:#241A14">Likelihood</p></div>
+</div>
+<div class="col" style="flex:1;gap:18px">
+<div class="a r" style="--i:9;display:flex;gap:14px;align-items:center"><div style="width:26px;height:26px;border-radius:50%;background:#B23F17;flex:none"></div><p style="font-size:28px">People risks</p></div>
+<div class="a r" style="--i:10;display:flex;gap:14px;align-items:center"><div style="width:26px;height:26px;border-radius:50%;background:#5A3A24;flex:none"></div><p style="font-size:28px">Money and tech risks</p></div>
+<p class="txt a f" style="--i:11">Each has a fix in the plan: the cap and counter rule, rotation and the pause switch, written terms before launch, and satisfaction as a stop condition.</p>
+</div></div></div>
+<p class="source">Risk register, Table 8 of our report. Ratings are our team’s assessment.</p>
+<aside>SPEAKER: Krupali
+TIMING: 24:35 to 25:15 (40 seconds)
+CLICKS: None. Risks drop into the grid.
+SAY: Our risk register on one grid, impact going up, likelihood going right. The red dots are people risks, the brown ones are money and tech. Look where the red ones sit: mobile orders jumping the line, high and high. Staff overload. And the most severe of all, the café losing its character. Not one of the top risks is a software failure. That’s why the plan spends so much effort on rules for people. And each risk has a fix: the cap, the pause switch, written terms before launch, and customer satisfaction as a stop condition. These ratings are our team’s judgement.</aside>
+</section></template>
+<template data-id="gate"><section id="gate" class="change" data-transition="magic">
+<p class="stamp">12:20 PM · <b>CHANGE</b> · THE WEEK-10 GATE</p>
+<div class="rail"><div class="seg u dim"></div><div class="seg c"></div><div class="seg r dim"></div></div>
+<div class="mk" style="left:1670px"></div>
+<h2 class="a" style="--i:0">Three ways this ends, all agreed in week one</h2>
+<div class="body"><div class="row" style="gap:28px;align-items:stretch"><div class="card a p" style="--i:2;flex:1;gap:16px;border-top:14px solid #3D6B4F"><p class="big" style="font-size:88px;color:#3D6B4F">Go</p><p class="mono" style="color:#6B5A4C">If</p><p style="font-size:28px;line-height:1.35">Mobile share 8% or more, off-peak prep on time, and neither guardrail worse.</p><p class="mono" style="color:#6B5A4C;margin-top:8px">Then</p><p style="font-size:28px;line-height:1.35;font-weight:700">Extend to the morning peak.</p></div><div class="card a p" style="--i:4;flex:1;gap:16px;border-top:14px solid #D9982E"><p class="big" style="font-size:88px;color:#8A6A4F">Adjust</p><p class="mono" style="color:#6B5A4C">If</p><p style="font-size:28px;line-height:1.35">Adoption below target, but guardrails healthy.</p><p class="mono" style="color:#6B5A4C;margin-top:8px">Then</p><p style="font-size:28px;line-height:1.35;font-weight:700">Four more weeks: change signage, timing or the payment path.</p></div><div class="card a p" style="--i:6;flex:1;gap:16px;border-top:14px solid #B23F17"><p class="big" style="font-size:88px;color:#B23F17">Stop</p><p class="mono" style="color:#6B5A4C">If</p><p style="font-size:28px;line-height:1.35">A guardrail got worse, or adoption stays negligible after adjusting.</p><p class="mono" style="color:#6B5A4C;margin-top:8px">Then</p><p style="font-size:28px;line-height:1.35;font-weight:700">Switch it off and write down what we learned.</p></div></div></div>
+<div class="callout fragment" style=""><div class="chip "><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="11" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></div><p class="tk">Naming the stop condition in advance is what makes the pilot <b>low risk</b>, not just cheap.</p></div>
+<aside>SPEAKER: Krupali
+TIMING: 25:15 to 25:55 (40 seconds)
+CLICKS: One click shows the takeaway.
+SAY: At the end of week ten, the owner makes one of three calls, using rules we all agreed in week one. Go: at least eight percent mobile share, prep on time, guardrails fine, so we extend to the morning rush. Adjust: people aren’t using it enough but nothing’s broken, so we change the signage, timing or payment and try four more weeks. Stop: a guardrail got worse, so we switch it off and write down why. [Click] Most plans never define failure. Writing the stop condition down first is what makes this low risk, not just cheap.</aside>
+</section></template>
+<template data-id="budget"><section id="budget" class="change foot" data-transition="magic">
+<p class="stamp">12:30 PM · <b>CHANGE</b> · THE RECEIPT</p>
+<div class="rail"><div class="seg u dim"></div><div class="seg c"></div><div class="seg r dim"></div></div>
+<div class="mk" style="left:1687px"></div>
+<h2 class="a" style="--i:0">What it costs to find out</h2>
+<div class="body"><div class="row" style="gap:64px;align-items:center">
+<div class="ticket" style="width:1000px;gap:0;padding:24px 36px"><p class="mono a f" style="--i:1;color:#6B5A4C;text-align:center;margin-bottom:8px">Pilot budget · 12 weeks · JOE</p><div class="a d" style="--i:2;display:flex;gap:20px;align-items:baseline;border-bottom:2px dotted #E4D5C0;padding:9px 0"><p style="width:330px;flex:none;font-size:27px;font-weight:700">Onboarding, one time</p><p class="small" style="flex:1">Published JOE fee</p><p class="big" style="font-size:38px;width:150px;text-align:right">$500</p></div><div class="a d" style="--i:3;display:flex;gap:20px;align-items:baseline;border-bottom:2px dotted #E4D5C0;padding:9px 0"><p style="width:330px;flex:none;font-size:27px;font-weight:700">Platform subscription</p><p class="small" style="flex:1">None published</p><p class="big" style="font-size:38px;width:150px;text-align:right">$0</p></div><div class="a d" style="--i:4;display:flex;gap:20px;align-items:baseline;border-bottom:2px dotted #E4D5C0;padding:9px 0"><p style="width:330px;flex:none;font-size:27px;font-weight:700">Extra processing, pilot</p><p class="small" style="flex:1">20¢ × 300 mobile orders, assumed</p><p class="big" style="font-size:38px;width:150px;text-align:right">~$60</p></div><div class="a d" style="--i:5;display:flex;gap:20px;align-items:baseline;border-bottom:2px dotted #E4D5C0;padding:9px 0"><p style="width:330px;flex:none;font-size:27px;font-weight:700">Signage and QR cards</p><p class="small" style="flex:1">Printed locally</p><p class="big" style="font-size:38px;width:150px;text-align:right">~$80</p></div><div class="a d" style="--i:6;display:flex;gap:20px;align-items:baseline;border-bottom:2px dotted #E4D5C0;padding:9px 0"><p style="width:330px;flex:none;font-size:27px;font-weight:700">Staff setup and training</p><p class="small" style="flex:1">6 hours at an assumed $18/hour</p><p class="big" style="font-size:38px;width:150px;text-align:right">~$110</p></div><div class="a d" style="--i:7;display:flex;gap:20px;align-items:baseline;border-bottom:2px dotted #E4D5C0;padding:9px 0"><p style="width:330px;flex:none;font-size:27px;font-weight:700">Hardware</p><p class="small" style="flex:1">Free only if eligible</p><p class="big" style="font-size:38px;width:150px;text-align:right">$0–300</p></div><div class="a d" style="--i:8;display:flex;gap:20px;align-items:baseline;border-bottom:2px dotted #E4D5C0;padding:9px 0"><p style="width:330px;flex:none;font-size:27px;font-weight:700">Contingency</p><p class="small" style="flex:1">Unforeseen setup</p><p class="big" style="font-size:38px;width:150px;text-align:right">$50</p></div>
+<div class="a p" style="--i:10;display:flex;justify-content:space-between;align-items:baseline;padding-top:18px"><p class="mono" style="color:#241A14">Total</p><p class="big" style="font-size:64px;color:#3D6B4F">$800–1,100</p></div></div>
+<div class="col" style="flex:1;gap:24px">
+<p class="a f" style="--i:11;font-family:'Gloock',Georgia,serif;font-size:44px;line-height:1.15">About a thousand dollars to find out whether the $29,250 is real.</p>
+<p class="lbl an a f" style="--i:12">Our analysis</p>
+<p class="txt a f" style="--i:12">Hardware and labour still need confirming, so we give a range, not a tidy number. Recalculate if Square is chosen.</p>
+</div></div></div>
+<p class="source">Table 9 of our report. Only the onboarding fee and $0 subscription are published; the rest are our estimates.</p>
+<aside>SPEAKER: Krupali
+TIMING: 25:55 to 26:30 (35 seconds)
+CLICKS: None. The receipt prints itself.
+SAY: And the receipt. Five hundred dollars of onboarding, that’s published. No monthly subscription. Around sixty dollars of extra processing, eighty for signs and QR cards, a hundred and ten for training time, hardware anywhere from zero to three hundred, and fifty for surprises. Total: eight hundred to eleven hundred dollars. Only the onboarding and subscription numbers are published; the rest are our estimates, which is why it’s a range. So for about a thousand dollars, the owner finds out whether that twenty-nine thousand is real. Krisha, take us into the afternoon.</aside>
+</section></template>
+<template data-id="refreeze"><section id="refreeze" class="refreeze" data-transition="magic">
+<p class="stamp">02:00 PM · <b>REFREEZE</b> · WHAT STICKS</p>
+<div class="rail"><div class="seg u dim"></div><div class="seg c dim"></div><div class="seg r"></div></div>
+<div class="mk" style="left:1704px"></div>
+<h2 class="a" style="--i:0">After a Go, three habits become the normal day</h2>
+<p class="lede a" style="--i:1">Refreezing means it is no longer a trial. Nobody has to remember to do it.</p>
+<div class="body"><div class="row" style="gap:28px;align-items:stretch"><div class="card a p" style="--i:2;flex:1;gap:16px;align-items:flex-start;position:relative"><div class="chip d"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.8"/><path d="M2.5 20.5a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.8 3.8 0 0 1 0 7.2"/><path d="M18 14.6a6.5 6.5 0 0 1 3.5 5.9"/></svg></div><h3>The counter rule</h3><p class="txt">One page, posted: the person present goes first.</p><p class="a p" style="--i:8;font-family:'IBM Plex Mono',monospace;font-size:24px;font-weight:600;letter-spacing:3px;color:#5A3A24;border:3px solid #5A3A24;border-radius:8px;padding:4px 14px;transform:rotate(-4deg)">STANDARD</p></div><div class="card a p" style="--i:4;flex:1;gap:16px;align-items:flex-start;position:relative"><div class="chip d"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><h3>The ticket workflow</h3><p class="txt">Designed by the lead barista, now the normal way.</p><p class="a p" style="--i:10;font-family:'IBM Plex Mono',monospace;font-size:24px;font-weight:600;letter-spacing:3px;color:#5A3A24;border:3px solid #5A3A24;border-radius:8px;padding:4px 14px;transform:rotate(-4deg)">STANDARD</p></div><div class="card a p" style="--i:6;flex:1;gap:16px;align-items:flex-start;position:relative"><div class="chip d"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.8-.9L3 21l2-5.2A8.4 8.4 0 1 1 21 11.5z"/></svg></div><h3>The pickup greeting</h3><p class="txt">Every order handed over by name.</p><p class="a p" style="--i:12;font-family:'IBM Plex Mono',monospace;font-size:24px;font-weight:600;letter-spacing:3px;color:#5A3A24;border:3px solid #5A3A24;border-radius:8px;padding:4px 14px;transform:rotate(-4deg)">STANDARD</p></div></div></div>
+<div class="callout fragment" style=""><div class="chip "><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21.5h4"/><path d="M12 2.5a6.5 6.5 0 0 0-4 11.6c.7.6 1 1.4 1 2.4V17h6v-.5c0-1 .4-1.8 1-2.4a6.5 6.5 0 0 0-4-11.6z"/></svg></div><p class="tk">The lesson that transfers: make the <b>operational</b> change first, and the analytical one, like forecasting, only once the data exists.</p></div>
+<aside>SPEAKER: Krisha
+TIMING: 26:30 to 27:15 (45 seconds)
+CLICKS: One click shows the lesson.
+SAY: It’s two in the afternoon, and we’re refreezing. If the gate says go, three habits stop being a trial and become the normal day: the counter rule posted at the register, the ticket workflow the lead barista designed, and every order handed over by name. Nobody has to remember to do them anymore, that’s what refreezing means. [Click] And the lesson we think transfers to any small business: make the operational change first, and only add the clever analytical layer, like AI forecasting, once there’s real data to feed it. Krupali, let’s see what the room thinks.</aside>
+</section></template>
+<template data-id="revote"><section id="revote" class="dark foot" data-transition="magic">
+<p class="stamp">02:10 PM · <b>REFREEZE</b> · YOUR VOTE</p>
+<div class="rail"><div class="seg u dim"></div><div class="seg c dim"></div><div class="seg r"></div></div>
+<div class="mk" style="left:1721px"></div>
+<p class="mono a" style="--i:0;color:#D9982E">Live poll</p>
+<h2 class="a" style="--i:1;margin-top:16px;width:1200px">Now that you have sat in every seat, would you put mobile ordering on this counter?</h2>
+<div class="body"><div class="row" style="gap:80px;align-items:center">
+<div class="col" style="flex:1;gap:18px"><div class="a l" style="--i:2;display:flex;align-items:center;gap:24px;background:#3A2B22;border-radius:18px;padding:18px 24px"><p class="key" style="background:#E2683D;color:#241A14">A</p><p style="font-size:32px;font-weight:600;color:#F5EEE3">Yes, go with JOE</p></div><div class="a l" style="--i:3;display:flex;align-items:center;gap:24px;background:#3A2B22;border-radius:18px;padding:18px 24px"><p class="key" style="background:#8FBF9F;color:#241A14">B</p><p style="font-size:32px;font-weight:600;color:#F5EEE3">Yes, but use Square</p></div><div class="a l" style="--i:4;display:flex;align-items:center;gap:24px;background:#3A2B22;border-radius:18px;padding:18px 24px"><p class="key" style="background:#D9982E;color:#241A14">C</p><p style="font-size:32px;font-weight:600;color:#F5EEE3">Test it first with a pilot</p></div><div class="a l" style="--i:5;display:flex;align-items:center;gap:24px;background:#3A2B22;border-radius:18px;padding:18px 24px"><p class="key" style="background:#B9A48C;color:#241A14">D</p><p style="font-size:32px;font-weight:600;color:#F5EEE3">No, keep the counter as it is</p></div></div>
+<div class="col a p" style="--i:4;align-items:center;gap:20px"><a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=gcLuqKOqrk2sm5o5i5IV5-EbvZlsg75PmarWaFyOoUhUQ0FFWUVSNDhMNVpYSENXUjBDNjBaMDRXNi4u&amp;origin=QRCode" target="_blank" rel="noopener" style="display:block;border-radius:18px;overflow:hidden"><svg aria-label="QR code that opens the live poll" viewBox="0 0 53 53" width="400" height="400" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges"><rect width="53" height="53" fill="#FFFAF2"/><path d="M4 4h7v1h-7zM13 4h3v1h-3zM17 4h1v1h-1zM21 4h1v1h-1zM25 4h2v1h-2zM29 4h1v1h-1zM31 4h1v1h-1zM34 4h1v1h-1zM37 4h1v1h-1zM40 4h1v1h-1zM42 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM16 5h1v1h-1zM21 5h3v1h-3zM25 5h4v1h-4zM30 5h2v1h-2zM35 5h1v1h-1zM39 5h1v1h-1zM42 5h1v1h-1zM48 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM13 6h1v1h-1zM17 6h3v1h-3zM21 6h1v1h-1zM24 6h1v1h-1zM33 6h3v1h-3zM37 6h1v1h-1zM39 6h1v1h-1zM42 6h1v1h-1zM44 6h3v1h-3zM48 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM12 7h2v1h-2zM16 7h2v1h-2zM20 7h3v1h-3zM24 7h2v1h-2zM27 7h1v1h-1zM29 7h2v1h-2zM33 7h3v1h-3zM39 7h2v1h-2zM42 7h1v1h-1zM44 7h3v1h-3zM48 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM13 8h2v1h-2zM16 8h1v1h-1zM18 8h1v1h-1zM23 8h7v1h-7zM33 8h8v1h-8zM42 8h1v1h-1zM44 8h3v1h-3zM48 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h2v1h-2zM19 9h4v1h-4zM24 9h1v1h-1zM28 9h1v1h-1zM31 9h5v1h-5zM37 9h1v1h-1zM42 9h1v1h-1zM48 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM32 10h1v1h-1zM34 10h1v1h-1zM36 10h1v1h-1zM38 10h1v1h-1zM40 10h1v1h-1zM42 10h7v1h-7zM16 11h1v1h-1zM18 11h2v1h-2zM22 11h3v1h-3zM28 11h3v1h-3zM32 11h2v1h-2zM35 11h2v1h-2zM4 12h5v1h-5zM10 12h4v1h-4zM15 12h1v1h-1zM17 12h1v1h-1zM21 12h2v1h-2zM24 12h7v1h-7zM33 12h1v1h-1zM35 12h1v1h-1zM37 12h1v1h-1zM41 12h1v1h-1zM43 12h1v1h-1zM45 12h1v1h-1zM47 12h1v1h-1zM4 13h6v1h-6zM12 13h3v1h-3zM21 13h1v1h-1zM23 13h3v1h-3zM29 13h1v1h-1zM32 13h3v1h-3zM36 13h2v1h-2zM39 13h3v1h-3zM43 13h2v1h-2zM46 13h3v1h-3zM6 14h1v1h-1zM8 14h1v1h-1zM10 14h2v1h-2zM13 14h3v1h-3zM17 14h2v1h-2zM22 14h1v1h-1zM24 14h1v1h-1zM27 14h2v1h-2zM30 14h2v1h-2zM33 14h3v1h-3zM37 14h4v1h-4zM42 14h2v1h-2zM47 14h1v1h-1zM4 15h4v1h-4zM11 15h1v1h-1zM15 15h1v1h-1zM17 15h1v1h-1zM20 15h2v1h-2zM23 15h1v1h-1zM29 15h1v1h-1zM33 15h3v1h-3zM38 15h3v1h-3zM45 15h2v1h-2zM4 16h4v1h-4zM9 16h3v1h-3zM13 16h1v1h-1zM16 16h1v1h-1zM20 16h3v1h-3zM24 16h1v1h-1zM26 16h2v1h-2zM29 16h1v1h-1zM35 16h1v1h-1zM38 16h2v1h-2zM45 16h1v1h-1zM47 16h1v1h-1zM5 17h2v1h-2zM11 17h1v1h-1zM14 17h1v1h-1zM17 17h3v1h-3zM22 17h4v1h-4zM29 17h1v1h-1zM31 17h1v1h-1zM33 17h2v1h-2zM36 17h1v1h-1zM39 17h3v1h-3zM46 17h1v1h-1zM48 17h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM10 18h1v1h-1zM14 18h3v1h-3zM20 18h7v1h-7zM28 18h1v1h-1zM31 18h1v1h-1zM33 18h3v1h-3zM37 18h2v1h-2zM42 18h1v1h-1zM46 18h2v1h-2zM4 19h2v1h-2zM9 19h1v1h-1zM12 19h1v1h-1zM15 19h1v1h-1zM17 19h6v1h-6zM27 19h4v1h-4zM32 19h1v1h-1zM34 19h1v1h-1zM36 19h1v1h-1zM38 19h5v1h-5zM44 19h4v1h-4zM4 20h2v1h-2zM8 20h1v1h-1zM10 20h4v1h-4zM15 20h3v1h-3zM20 20h1v1h-1zM22 20h1v1h-1zM25 20h4v1h-4zM30 20h1v1h-1zM34 20h2v1h-2zM37 20h3v1h-3zM41 20h1v1h-1zM45 20h1v1h-1zM47 20h1v1h-1zM4 21h1v1h-1zM6 21h4v1h-4zM12 21h1v1h-1zM18 21h2v1h-2zM23 21h1v1h-1zM25 21h1v1h-1zM28 21h2v1h-2zM33 21h4v1h-4zM39 21h3v1h-3zM44 21h5v1h-5zM8 22h3v1h-3zM12 22h2v1h-2zM17 22h1v1h-1zM19 22h3v1h-3zM26 22h5v1h-5zM35 22h5v1h-5zM41 22h2v1h-2zM44 22h1v1h-1zM47 22h1v1h-1zM8 23h2v1h-2zM15 23h3v1h-3zM20 23h1v1h-1zM22 23h2v1h-2zM28 23h3v1h-3zM32 23h1v1h-1zM34 23h1v1h-1zM38 23h2v1h-2zM41 23h2v1h-2zM44 23h3v1h-3zM5 24h8v1h-8zM14 24h1v1h-1zM17 24h1v1h-1zM19 24h4v1h-4zM24 24h5v1h-5zM30 24h1v1h-1zM33 24h1v1h-1zM35 24h1v1h-1zM38 24h1v1h-1zM40 24h8v1h-8zM4 25h1v1h-1zM8 25h1v1h-1zM12 25h1v1h-1zM14 25h3v1h-3zM18 25h1v1h-1zM21 25h1v1h-1zM24 25h1v1h-1zM28 25h2v1h-2zM31 25h4v1h-4zM36 25h1v1h-1zM40 25h1v1h-1zM44 25h1v1h-1zM46 25h1v1h-1zM6 26h3v1h-3zM10 26h1v1h-1zM12 26h3v1h-3zM16 26h7v1h-7zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h2v1h-2zM34 26h2v1h-2zM39 26h2v1h-2zM42 26h1v1h-1zM44 26h2v1h-2zM47 26h1v1h-1zM4 27h2v1h-2zM7 27h2v1h-2zM12 27h1v1h-1zM14 27h2v1h-2zM17 27h3v1h-3zM23 27h2v1h-2zM28 27h1v1h-1zM31 27h2v1h-2zM34 27h1v1h-1zM36 27h1v1h-1zM38 27h1v1h-1zM40 27h1v1h-1zM44 27h1v1h-1zM46 27h2v1h-2zM5 28h1v1h-1zM7 28h6v1h-6zM14 28h1v1h-1zM16 28h2v1h-2zM19 28h4v1h-4zM24 28h7v1h-7zM33 28h3v1h-3zM39 28h7v1h-7zM47 28h2v1h-2zM4 29h2v1h-2zM7 29h1v1h-1zM12 29h1v1h-1zM15 29h1v1h-1zM18 29h1v1h-1zM23 29h2v1h-2zM26 29h4v1h-4zM31 29h6v1h-6zM40 29h2v1h-2zM43 29h1v1h-1zM47 29h2v1h-2zM4 30h1v1h-1zM7 30h8v1h-8zM17 30h2v1h-2zM21 30h2v1h-2zM24 30h2v1h-2zM30 30h2v1h-2zM37 30h2v1h-2zM40 30h2v1h-2zM44 30h1v1h-1zM47 30h1v1h-1zM4 31h1v1h-1zM7 31h3v1h-3zM11 31h1v1h-1zM14 31h2v1h-2zM17 31h6v1h-6zM27 31h2v1h-2zM30 31h1v1h-1zM33 31h1v1h-1zM39 31h1v1h-1zM42 31h1v1h-1zM45 31h2v1h-2zM4 32h2v1h-2zM8 32h1v1h-1zM10 32h2v1h-2zM14 32h3v1h-3zM20 32h5v1h-5zM27 32h1v1h-1zM35 32h1v1h-1zM40 32h1v1h-1zM43 32h2v1h-2zM48 32h1v1h-1zM5 33h5v1h-5zM11 33h1v1h-1zM15 33h4v1h-4zM21 33h1v1h-1zM24 33h2v1h-2zM27 33h3v1h-3zM31 33h4v1h-4zM41 33h2v1h-2zM48 33h1v1h-1zM6 34h1v1h-1zM8 34h1v1h-1zM10 34h1v1h-1zM12 34h2v1h-2zM15 34h3v1h-3zM21 34h1v1h-1zM25 34h1v1h-1zM28 34h2v1h-2zM32 34h1v1h-1zM34 34h1v1h-1zM37 34h4v1h-4zM43 34h2v1h-2zM4 35h2v1h-2zM8 35h2v1h-2zM11 35h3v1h-3zM19 35h1v1h-1zM21 35h1v1h-1zM23 35h1v1h-1zM25 35h1v1h-1zM27 35h3v1h-3zM33 35h7v1h-7zM42 35h1v1h-1zM46 35h2v1h-2zM6 36h3v1h-3zM10 36h1v1h-1zM12 36h6v1h-6zM19 36h4v1h-4zM29 36h1v1h-1zM33 36h1v1h-1zM35 36h1v1h-1zM44 36h1v1h-1zM47 36h1v1h-1zM7 37h1v1h-1zM9 37h1v1h-1zM11 37h2v1h-2zM14 37h1v1h-1zM16 37h1v1h-1zM18 37h1v1h-1zM21 37h1v1h-1zM23 37h2v1h-2zM26 37h1v1h-1zM28 37h2v1h-2zM32 37h5v1h-5zM39 37h1v1h-1zM41 37h1v1h-1zM43 37h1v1h-1zM45 37h1v1h-1zM48 37h1v1h-1zM8 38h1v1h-1zM10 38h1v1h-1zM15 38h3v1h-3zM20 38h1v1h-1zM22 38h1v1h-1zM24 38h1v1h-1zM26 38h1v1h-1zM29 38h1v1h-1zM32 38h1v1h-1zM35 38h4v1h-4zM40 38h2v1h-2zM44 38h1v1h-1zM46 38h2v1h-2zM5 39h4v1h-4zM11 39h2v1h-2zM14 39h1v1h-1zM16 39h2v1h-2zM21 39h4v1h-4zM27 39h3v1h-3zM31 39h1v1h-1zM33 39h7v1h-7zM41 39h2v1h-2zM45 39h4v1h-4zM4 40h1v1h-1zM7 40h2v1h-2zM10 40h2v1h-2zM13 40h2v1h-2zM16 40h2v1h-2zM20 40h10v1h-10zM34 40h1v1h-1zM37 40h1v1h-1zM40 40h6v1h-6zM47 40h1v1h-1zM12 41h5v1h-5zM18 41h1v1h-1zM22 41h3v1h-3zM28 41h2v1h-2zM33 41h3v1h-3zM39 41h2v1h-2zM44 41h2v1h-2zM47 41h2v1h-2zM4 42h7v1h-7zM12 42h1v1h-1zM14 42h4v1h-4zM20 42h1v1h-1zM22 42h1v1h-1zM24 42h1v1h-1zM26 42h1v1h-1zM28 42h1v1h-1zM30 42h1v1h-1zM32 42h1v1h-1zM39 42h2v1h-2zM42 42h1v1h-1zM44 42h2v1h-2zM4 43h1v1h-1zM10 43h1v1h-1zM13 43h1v1h-1zM15 43h3v1h-3zM20 43h1v1h-1zM23 43h2v1h-2zM28 43h1v1h-1zM31 43h4v1h-4zM36 43h2v1h-2zM40 43h1v1h-1zM44 43h1v1h-1zM46 43h1v1h-1zM48 43h1v1h-1zM4 44h1v1h-1zM6 44h3v1h-3zM10 44h1v1h-1zM12 44h1v1h-1zM16 44h1v1h-1zM19 44h4v1h-4zM24 44h5v1h-5zM31 44h1v1h-1zM33 44h3v1h-3zM38 44h1v1h-1zM40 44h5v1h-5zM47 44h1v1h-1zM4 45h1v1h-1zM6 45h3v1h-3zM10 45h1v1h-1zM12 45h1v1h-1zM14 45h2v1h-2zM27 45h3v1h-3zM32 45h3v1h-3zM36 45h1v1h-1zM39 45h6v1h-6zM46 45h2v1h-2zM4 46h1v1h-1zM6 46h3v1h-3zM10 46h1v1h-1zM12 46h2v1h-2zM18 46h1v1h-1zM23 46h1v1h-1zM25 46h1v1h-1zM28 46h1v1h-1zM30 46h2v1h-2zM33 46h1v1h-1zM38 46h3v1h-3zM42 46h1v1h-1zM45 46h1v1h-1zM48 46h1v1h-1zM4 47h1v1h-1zM10 47h1v1h-1zM12 47h4v1h-4zM17 47h1v1h-1zM19 47h3v1h-3zM23 47h4v1h-4zM28 47h1v1h-1zM30 47h2v1h-2zM35 47h1v1h-1zM41 47h1v1h-1zM44 47h3v1h-3zM4 48h7v1h-7zM12 48h4v1h-4zM19 48h1v1h-1zM21 48h2v1h-2zM25 48h1v1h-1zM27 48h2v1h-2zM30 48h1v1h-1zM34 48h2v1h-2zM40 48h1v1h-1zM42 48h1v1h-1zM44 48h1v1h-1zM47 48h1v1h-1z" fill="#241A14"/></svg></a><p class="small" style="color:#E9D3B0;text-align:center;width:420px">Scan with your phone camera. It opens a short form, no sign-in needed.</p></div>
+</div></div>
+<p class="source">Results appear live in the form’s Responses tab.</p>
+<aside>SPEAKER: Krupali
+TIMING: about 90 seconds, including voting
+CLICKS: Before the talk, open the form's Responses tab in a second browser tab. On this slide, give people about 45 seconds, then switch to the Responses tab, read the split, and switch back.
+SAY: Now it's your turn. Grab your phone and scan the code. The question: now that you've sat in all five seats, heard the fees and seen the guardrails, would you put mobile ordering on this counter? A, yes, go with JOE. B, yes, but use Square. C, test it first with a pilot. D, no, keep the counter as it is. [Wait about 45 seconds, switch to the results.] Looks like most of you said [read the top answer]. [If C leads: That is exactly where we landed: yes, carefully, with a way back out.]</aside>
+</section></template>
+<template data-id="close"><section id="close" class="dark" data-transition="magic">
+<p class="stamp">02:15 PM · <b>REFREEZE</b> · CLOSING TIME</p>
+<div class="rail"><div class="seg u dim"></div><div class="seg c dim"></div><div class="seg r"></div></div>
+<div class="mk" style="left:1738px"></div>
+<div class="a p slow" style="--i:2;position:absolute;left:1240px;top:200px;width:600px;height:600px"><svg aria-label="A cup steaming on the counter as the sun sets" viewBox="0 0 600 600" width="600" height="600" xmlns="http://www.w3.org/2000/svg"><circle cx="300" cy="300" r="290" fill="#3A2B22"/><g><circle cx="300" cy="420" r="130" fill="#D9982E" opacity=".9"><animateTransform attributeName="transform" type="translate" values="0 -120;0 0" dur="3.5s" begin="0s"/></circle></g><rect x="10" y="420" width="580" height="180" fill="#3A2B22"/><rect x="40" y="410" width="520" height="22" rx="11" fill="#5A3A24"/><path d="M270 300 C 256 278, 284 264, 270 242 C 256 220, 284 206, 270 184" fill="none" stroke="#E9D3B0" stroke-width="9" stroke-linecap="round" opacity=".7"><animate attributeName="opacity" values=".1;.8;.1" dur="3.4s" begin="0s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="0 12;0 -14" dur="3.4s" begin="0s" repeatCount="indefinite"/></path><path d="M300 300 C 286 278, 314 264, 300 242 C 286 220, 314 206, 300 184" fill="none" stroke="#E9D3B0" stroke-width="9" stroke-linecap="round" opacity=".7"><animate attributeName="opacity" values=".8;.1;.8" dur="3.9s" begin="0s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="0 12;0 -14" dur="3.9s" begin="0s" repeatCount="indefinite"/></path><path d="M330 300 C 316 278, 344 264, 330 242 C 316 220, 344 206, 330 184" fill="none" stroke="#E9D3B0" stroke-width="9" stroke-linecap="round" opacity=".7"><animate attributeName="opacity" values=".4;.8;.1;.4" dur="3.1s" begin="0s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="0 12;0 -14" dur="3.1s" begin="0s" repeatCount="indefinite"/></path><path d="M220 310 L380 310 L366 396 Q362 410 346 410 L254 410 Q238 410 234 396 Z" fill="#F5EEE3"/><path d="M374 326 Q420 326 418 360 Q416 392 368 392" fill="none" stroke="#F5EEE3" stroke-width="14" stroke-linecap="round"/><ellipse cx="300" cy="312" rx="80" ry="11" fill="#5A3A24"/></svg></div>
+<div class="col" style="flex:1;justify-content:center;width:1020px">
+<p class="mono a" style="--i:0;color:#E2683D">Where we landed</p>
+<h2 class="a" style="--i:1;margin-top:20px;font-size:76px;width:1020px">Can a small business adopt new technology without becoming a little less itself?</h2>
+<p class="a" style="--i:2;font-size:40px;color:#D9982E;margin-top:32px;font-family:'Gloock',Georgia,serif">Yes, on three conditions.</p>
+<div class="col" style="margin-top:18px"><div class="fragment" style="display:flex;align-items:center;gap:22px;border-bottom:2px dashed #5A3A24;padding:16px 0"><p class="key" style="background:#D9982E;color:#241A14">1</p><p style="font-size:34px;color:#F5EEE3">Small enough to stop</p></div><div class="fragment" style="display:flex;align-items:center;gap:22px;border-bottom:2px dashed #5A3A24;padding:16px 0"><p class="key" style="background:#D9982E;color:#241A14">2</p><p style="font-size:34px;color:#F5EEE3">Designed by the people whose work changes</p></div><div class="fragment" style="display:flex;align-items:center;gap:22px;border-bottom:2px dashed #5A3A24;padding:16px 0"><p class="key" style="background:#D9982E;color:#241A14">3</p><p style="font-size:34px;color:#F5EEE3">Failure defined before anyone spends a dollar</p></div></div>
+</div>
+<p class="a f" style="--i:6;position:absolute;left:1240px;top:830px;width:600px;text-align:center;font-family:'Gloock',Georgia,serif;font-size:52px;color:#F5EEE3">Thank you. Questions?</p>
+<aside>SPEAKER: Kanika
+TIMING: 28:45 to 29:30 (45 seconds)
+CLICKS: Three clicks, one per condition.
+SAY: So, back to our question from six forty-five this morning. Can a small business adopt new technology without becoming a little less itself? We think yes, on three conditions. [Click] One: the change has to be small enough to stop. [Click] Two: it has to be designed by the people whose work it changes, here, the baristas. [Click] Three: failure has to be defined before anyone spends a dollar. That’s our morning at the counter. Thank you, and we’d love your questions.</aside>
+</section></template>
+<template data-id="sources"><section id="sources" class="refreeze" data-transition="fade">
+<p class="stamp">02:20 PM · <b>REFREEZE</b> · THE RECEIPTS</p>
+<div class="rail"><div class="seg u dim"></div><div class="seg c dim"></div><div class="seg r"></div></div>
+<div class="mk" style="left:1756px"></div>
+<h2 class="a" style="--i:0">Sources</h2>
+<div class="body" style="gap:36px"><div class="row a f" style="--i:1;gap:64px"><div class="col" style="flex:1;gap:18px"><p class="small" style="color:#241A14;padding-left:28px;text-indent:0">Goldman Sachs. (2026). 10,000 Small Businesses Voices: Survey on small business AI adoption.</p><p class="small" style="color:#241A14;padding-left:28px;text-indent:0">Hiatt, J. M. (2006). ADKAR: A model for change in business, government and our community. Prosci.</p><p class="small" style="color:#241A14;padding-left:28px;text-indent:0">JOE Coffee. (2026). Pricing and getting started for coffee shops. joe.coffee</p><p class="small" style="color:#241A14;padding-left:28px;text-indent:0">JOE Coffee Support. (2026). Transaction overview and platform costs.</p><p class="small" style="color:#241A14;padding-left:28px;text-indent:0">Kotter, J. P. (1996). Leading change. Harvard Business School Press.</p><p class="small" style="color:#241A14;padding-left:28px;text-indent:0">Lewin, K. (1947). Frontiers in group dynamics. Human Relations, 1(1), 5 to 41.</p></div><div class="col" style="flex:1;gap:18px"><p class="small" style="color:#241A14;padding-left:28px">Novatab. (2026, August 3). Coffee shop profit margins in 2026.</p><p class="small" style="color:#241A14;padding-left:28px">PYMNTS. (2019). How Joe Coffee brings mobile order ahead to independent coffee shops.</p><p class="small" style="color:#241A14;padding-left:28px">Quartz. (2026, May 26). Starbucks baristas don’t just make coffee. They run 3 restaurants at once.</p><p class="small" style="color:#241A14;padding-left:28px">RestaurantLaunchpad. (2026). Toast vs Square vs Clover.</p><p class="small" style="color:#241A14;padding-left:28px">U.S. SBA Office of Advocacy. (2025). Artificial intelligence adoption among small firms.</p><p class="small" style="color:#241A14;padding-left:28px">Yelp. (2026). Farmers Horse Coffee, Boston, MA.</p></div></div>
+<div class="a f" style="--i:2;display:flex;gap:16px;align-items:center;flex-wrap:wrap"><p class="mono" style="color:#6B5A4C">Labels used in this deck</p><p class="lbl ev">Public evidence</p><p class="lbl as">Assumption</p><p class="lbl an">Our analysis</p><p class="lbl il">Illustrative</p></div></div>
+<aside>SPEAKER: All
+TIMING: 29:30 to 30:00, then questions
+CLICKS: None.
+SAY: Leave this up during questions. If anyone asks where a number came from, every slide labels it as public evidence, our assumption, our analysis, or illustrative, and the full source list is here and in our written report.</aside>
+</section></template>
+
+</div>
+<script>
+(function () {
+  var T = Array.prototype.slice.call(document.querySelectorAll('#slides template'));
+  var stage = document.getElementById('stage');
+  var hud = document.getElementById('hud');
+  var notes = document.getElementById('notes');
+  var cur = null, idx = -1, frags = [], shown = 0, hudTimer = null;
+
+  function fit() {
+    var s = Math.min(innerWidth / 1920, innerHeight / 1080);
+    stage.style.transform = 'scale(' + s + ')';
+    stage.style.left = ((innerWidth - 1920 * s) / 2) + 'px';
+    stage.style.top = ((innerHeight - 1080 * s) / 2) + 'px';
+  }
+  addEventListener('resize', fit); fit();
+
+  function countUp(el) {
+    var txt = el.textContent, m = txt.match(/^(\D*)(\d[\d,]*)(\D*)$/);
+    if (!m) return;
+    var target = parseInt(m[2].replace(/,/g, ''), 10), comma = m[2].indexOf(',') >= 0;
+    var delay = parseFloat(getComputedStyle(el).animationDelay) * 1000 || 400, dur = 1400, t0 = null;
+    function fmt(v) { var s = String(v); return comma ? s.replace(/\B(?=(\d{3})+(?!\d))/g, ',') : s; }
+    el.textContent = m[1] + fmt(0) + m[3];
+    setTimeout(function () {
+      function tick(ts) {
+        if (!el.isConnected) return;
+        if (t0 === null) t0 = ts;
+        var p = Math.min(1, (ts - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+        el.textContent = m[1] + fmt(Math.round(target * e)) + m[3];
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }, delay);
+  }
+
+  function build(i) {
+    var sec = T[i].content.firstElementChild.cloneNode(true);
+    sec.querySelectorAll('iframe.embed').forEach(function (f) { f.srcdoc = f.getAttribute('data-src'); f.removeAttribute('data-src'); });
+    return sec;
+  }
+
+  function start(sec) {
+    sec.querySelectorAll('svg').forEach(function (s) {
+      if (s.ownerSVGElement) return;
+      try { s.setCurrentTime(0); s.unpauseAnimations(); } catch (e) {}
+    });
+    sec.querySelectorAll('.n').forEach(countUp);
+  }
+
+  function setFrags(sec, all) {
+    frags = Array.prototype.slice.call(sec.querySelectorAll('.fragment'));
+    frags.sort(function (a, b) {
+      var x = parseInt(a.getAttribute('data-fragment-index') || '0', 10), y = parseInt(b.getAttribute('data-fragment-index') || '0', 10);
+      return x - y;
+    });
+    shown = 0;
+    if (all) { frags.forEach(function (f) { f.classList.add('visible'); }); shown = frags.length; }
+  }
+
+  function showHud() {
+    hud.textContent = (idx + 1) + ' / ' + T.length;
+    hud.classList.add('on'); clearTimeout(hudTimer);
+    hudTimer = setTimeout(function () { hud.classList.remove('on'); }, 1600);
+  }
+
+  function go(i, revealAll) {
+    if (i < 0 || i >= T.length || i === idx) return;
+    var old = cur, sec = build(i);
+    var oldMk = old && old.querySelector('.mk');
+    stage.appendChild(sec);
+    if (old) { old.classList.add('leaving'); setTimeout(function () { old.remove(); }, 460); }
+    var mk = sec.querySelector('.mk');
+    if (mk && oldMk && mk.animate) {
+      var from = parseFloat(oldMk.style.left), to = parseFloat(mk.style.left);
+      mk.style.zIndex = 3;
+      mk.animate([{ transform: 'translateX(' + (from - to) + 'px)' }, { transform: 'translateX(0)' }], { duration: 700, easing: 'cubic-bezier(.3,.7,.2,1)' });
+    }
+    cur = sec; idx = i;
+    setFrags(sec, revealAll);
+    start(sec);
+    notes.textContent = (sec.querySelector('aside') || { textContent: '' }).textContent;
+    try { history.replaceState(null, '', '#slide-' + (i + 1)); } catch (e) {}
+    showHud();
+  }
+
+  function next() {
+    if (shown < frags.length) {
+      frags.forEach(function (f) { f.classList.remove('current-fragment'); });
+      var f = frags[shown++]; f.classList.add('visible', 'current-fragment');
+      return;
+    }
+    go(idx + 1, false);
+  }
+  function prev() {
+    if (shown > 0) { var f = frags[--shown]; f.classList.remove('visible', 'current-fragment'); return; }
+    go(idx - 1, true);
+  }
+  function full() {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+  }
+  function toggleNotes() { notes.classList.toggle('on'); }
+
+  addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var k = e.key;
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === ' ' || k === 'PageDown' || k === 'Enter') { e.preventDefault(); next(); }
+    else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp' || k === 'Backspace') { e.preventDefault(); prev(); }
+    else if (k === 'Home') go(0, false);
+    else if (k === 'End') go(T.length - 1, false);
+    else if (k === 'f' || k === 'F') full();
+    else if (k === 'n' || k === 'N') toggleNotes();
+  });
+  stage.addEventListener('click', function (e) {
+    if (e.target.closest('a')) return;
+    var r = stage.getBoundingClientRect();
+    if (e.clientX < r.left + r.width * 0.25) prev(); else next();
+  });
+  var tx = null;
+  addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; }, { passive: true });
+  addEventListener('touchend', function (e) {
+    if (tx === null) return; var d = e.changedTouches[0].clientX - tx; tx = null;
+    if (Math.abs(d) > 50) { d < 0 ? next() : prev(); }
+  }, { passive: true });
+  document.getElementById('bNotes').onclick = toggleNotes;
+  document.getElementById('bFull').onclick = full;
+  setTimeout(function () { document.getElementById('hint').style.opacity = 0; }, 5000);
+
+  var h = location.hash.match(/slide-(\d+)/);
+  go(h ? Math.min(T.length, Math.max(1, +h[1])) - 1 : 0, false);
+})();
+</script>
+</body>
+</html>
